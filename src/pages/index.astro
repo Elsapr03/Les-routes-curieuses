@@ -36,7 +36,20 @@ const steps = [
     .hero p.lead{font-size:clamp(1rem,1.35vw,1.15rem);max-width:590px;margin-bottom:24px}
     .hero::before{background:linear-gradient(90deg,rgba(15,32,43,.79),rgba(15,32,43,.44) 53%,rgba(15,32,43,.06)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85') center/cover}
     @media(max-width:620px){.hero{min-height:0}.hero-inner{padding:46px 0 54px}.hero h1{font-size:clamp(2rem,7.8vw,2.8rem);text-wrap:initial}.hero::before{background:linear-gradient(90deg,rgba(15,32,43,.85),rgba(15,32,43,.48)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80') center/cover}}
-    </style>
+    
+.hero{background:var(--cream);color:var(--ink);min-height:0;overflow:visible}
+.hero::before{display:none}
+.hero-inner{display:grid;grid-template-columns:1fr .95fr;gap:clamp(28px,5vw,76px);align-items:center;padding:clamp(32px,5vw,68px) 0}
+.hero-copy{max-width:620px}
+.hero h1{font-size:clamp(2.4rem,3.8vw,3.75rem);line-height:1.13;text-wrap:initial}
+.hero p.lead{color:var(--muted);font-size:1.1rem}
+.hero .button.secondary{color:var(--ink);border-color:var(--ink)}
+.hero .button.secondary:hover{background:white}
+.hero-photo{margin:0;position:relative;padding:10px 10px 0;background:#fffdf8;box-shadow:5px 8px 0 var(--sage);transform:rotate(1deg)}
+.hero-photo img{width:100%;height:clamp(320px,36vw,470px);object-fit:cover}
+.hero-photo figcaption{padding:10px 8px;font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--muted);font-size:.85rem;text-align:right}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:28px;padding:36px 0}.hero h1{font-size:clamp(2.1rem,7vw,3rem)}.hero-photo{transform:none}.hero-photo img{height:clamp(220px,55vw,350px)}}
+</style>
 </head>
 <body>
   <div class="topbar">VOYAGER LOIN · DÉPENSER MOINS · RESTER LIBRE</div>
@@ -46,8 +59,8 @@ const steps = [
       <div class="wrap hero-inner"><div class="hero-copy">
         <h1 id="hero-title">Le monde ne se découvre pas toujours par le chemin le plus connu.</h1>
         <p class="lead">Des destinations inattendues, des itinéraires accessibles et des voyages imaginés pour les esprits curieux.</p>
-        <div class="actions"><a class="button light" href="/itineraires/">Trouver ma prochaine aventure</a><a class="button secondary" href="/sur-mesure/">Créer mon roadbook</a></div>
-      </div></div><span class="hero-caption">Photographie d'ambiance provisoire</span>
+        <div class="actions"><a class="button" href="/itineraires/">Trouver ma prochaine aventure</a><a class="button secondary" href="/sur-mesure/">Créer mon roadbook</a></div>
+      </div><figure class="hero-photo"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=85" alt="Paysage de montagnes au coucher du soleil" fetchpriority="high" /><figcaption>Le goût des chemins inattendus</figcaption></figure></div>
     </section>
     <section class="intro" aria-label="Les engagements"><div class="wrap intro-grid">
       <div class="intro-item"><strong>Petit budget</strong><span>Des dépenses estimées pour préparer votre départ.</span></div>
