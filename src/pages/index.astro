@@ -28,7 +28,15 @@ const steps = [
     @media(max-width:620px){.destination-grid:has(> :only-child) .destination{display:block}.destination-grid:has(> :only-child) .destination img,.destination-grid:has(> :only-child) .destination-photo-placeholder{height:220px;min-height:0}}
     @media(max-width:620px){.wrap{width:min(100% - 32px,1180px)}.nav{gap:15px}.logo{font-size:1.4rem}.nav-links{font-size:.72rem;gap:11px}.hero{min-height:420px}.hero-inner{padding:48px 0}.hero::before{background:linear-gradient(90deg,rgba(15,32,43,.86),rgba(15,32,43,.48)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80') center/cover}.intro-grid,.two-col,.destination-grid,.book-grid,.steps,.split,.trust-grid,.blog-grid,footer .footer-grid{grid-template-columns:1fr}.intro-grid{gap:20px}.offer img,.destination img,.destination-photo-placeholder{height:220px}.book-visual{transform:none}.sample{min-height:290px}.split img{height:270px}.section{padding:65px 0}.section-head{margin-bottom:25px}.newsletter{padding:55px 0}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
-  .offer-body{min-height:0}.offer-body .text-link{margin-top:auto}#envies .offer-body{min-height:180px}#envies .offer img{height:240px}.ebook-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;max-width:950px;text-align:left}.ebook-cover{aspect-ratio:3/4;background:var(--ink);color:var(--cream);padding:28px;display:flex;flex-direction:column;justify-content:space-between;border:8px solid var(--cream);box-shadow:8px 10px 0 #b8aa96}.ebook-cover span{font-size:.72rem;letter-spacing:.1em}.ebook-cover h3{font-size:clamp(2rem,4vw,3.2rem);margin:0}.ebook-copy .ebook-tagline{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;font-style:italic;color:var(--ink)}@media(max-width:620px){.ebook-grid{grid-template-columns:1fr}.ebook-cover{max-width:240px;margin:auto;width:100%}.ebook-copy{text-align:center}}</style>
+  .offer-body{min-height:0}.offer-body .text-link{margin-top:auto}#envies .offer-body{min-height:180px}#envies .offer img{height:240px}.ebook-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;max-width:950px;text-align:left}.ebook-cover{aspect-ratio:3/4;background:var(--ink);color:var(--cream);padding:28px;display:flex;flex-direction:column;justify-content:space-between;border:8px solid var(--cream);box-shadow:8px 10px 0 #b8aa96}.ebook-cover span{font-size:.72rem;letter-spacing:.1em}.ebook-cover h3{font-size:clamp(2rem,4vw,3.2rem);margin:0}.ebook-copy .ebook-tagline{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;font-style:italic;color:var(--ink)}@media(max-width:620px){.ebook-grid{grid-template-columns:1fr}.ebook-cover{max-width:240px;margin:auto;width:100%}.ebook-copy{text-align:center}}
+    .hero{min-height:clamp(420px,65vh,610px)}
+    .hero-inner{padding:48px 0}
+    .hero-copy{max-width:780px}
+    .hero h1{font-size:clamp(2.35rem,4.2vw,4rem);line-height:1.13;letter-spacing:-.025em;margin-bottom:22px;text-wrap:balance}
+    .hero p.lead{font-size:clamp(1rem,1.35vw,1.15rem);max-width:590px;margin-bottom:24px}
+    .hero::before{background:linear-gradient(90deg,rgba(15,32,43,.79),rgba(15,32,43,.44) 53%,rgba(15,32,43,.06)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85') center/cover}
+    @media(max-width:620px){.hero{min-height:0}.hero-inner{padding:46px 0 54px}.hero h1{font-size:clamp(2rem,7.8vw,2.8rem);text-wrap:initial}.hero::before{background:linear-gradient(90deg,rgba(15,32,43,.85),rgba(15,32,43,.48)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80') center/cover}}
+    </style>
 </head>
 <body>
   <div class="topbar">VOYAGER LOIN · DÉPENSER MOINS · RESTER LIBRE</div>
@@ -36,7 +44,6 @@ const steps = [
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner"><div class="hero-copy">
-        <p class="eyebrow">Les Routes Curieuses</p>
         <h1 id="hero-title">Le monde ne se découvre pas toujours par le chemin le plus connu.</h1>
         <p class="lead">Des destinations inattendues, des itinéraires accessibles et des voyages imaginés pour les esprits curieux.</p>
         <div class="actions"><a class="button light" href="/itineraires/">Trouver ma prochaine aventure</a><a class="button secondary" href="/sur-mesure/">Créer mon roadbook</a></div>
