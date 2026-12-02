@@ -7,7 +7,7 @@ const { current = '' } = Astro.props;
     <nav class="site-links" aria-label="Navigation principale">
       <a href="/itineraires/" aria-current={current === 'itineraires' ? 'page' : undefined}>Itinéraires</a>
       <a href="/sur-mesure/" aria-current={current === 'sur-mesure' ? 'page' : undefined}>Sur mesure</a>
-      <a href="/#bas-carbone">Bas carbone</a>
+      <a href="/bas-carbone/" aria-current={current === 'bas-carbone' ? 'page' : undefined}>Bas carbone</a>
       <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
       <a href="/a-propos/" aria-current={current === 'a-propos' ? 'page' : undefined}>À propos</a>
       <a href="/contact/" aria-current={current === 'contact' ? 'page' : undefined}>Contact</a>
