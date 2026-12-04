@@ -8,7 +8,7 @@ const cards = [
   {name:'Toscane', days:null, transport:'À préciser', low:null, budget:null, slug:null, color:'#f0dfc8', note:'Itinéraire en préparation'},
   {name:'Arménie', days:null, transport:'À préciser', low:null, budget:null, slug:null, color:'#e4dfd4', note:'Itinéraire en préparation'},
   {name:'Balkans', days:null, transport:'À préciser', low:null, budget:null, slug:null, color:'#dce5d9', note:'Itinéraire en préparation'},
-  {name:'Vietnam', days:null, transport:'À préciser', low:null, budget:null, slug:null, color:'#d6e5e9', note:'Itinéraire en préparation'},
+  {name:'Vietnam', days:16, transport:'Avion, train et bus', low:false, budget:null, slug:'vietnam', color:'#d6e5e9', note:'Du nord aux lanternes de Hoi An · Fiche exemple'},
   {name:'Prochainement', days:null, transport:'', low:null, budget:null, slug:null, color:'#eee7dc', note:'Une nouvelle destination à venir'}
 ];
 ---
@@ -20,13 +20,13 @@ const cards = [
 <body><SiteHeader current="itineraires"/><main class="wrap"><section class="intro"><h1>Les itinéraires</h1><p>Des voyages déjà conçus, avec un budget indicatif et un aperçu du parcours. Choisissez une destination, puis personnalisez votre carnet selon vos dates et vos envies.</p><p style="margin-top:16px"><a href="/bas-carbone/" style="color:#295e47;text-decoration:underline;font-weight:700">Vous souhaitez partir sans avion ? Découvrez nos voyages bas carbone →</a></p></section>
 <form class="filters" id="filters" aria-label="Filtrer les itinéraires">
 <label>Budget du voyage<select id="budget"><option value="all">Tous les budgets</option><option value="150">Moins de 150 €</option><option value="250">Moins de 250 €</option><option value="300">Jusqu'à 300 €</option><option value="600">Jusqu'à 600 €</option><option value="1000">Jusqu'à 1 000 €</option></select></label>
-<label>Durée<select id="duration"><option value="all">Toutes les durées</option><option value="5">Jusqu'à 5 jours</option><option value="7">Jusqu'à 7 jours</option><option value="14">Jusqu'à 14 jours</option></select></label>
+<label>Durée<select id="duration"><option value="all">Toutes les durées</option><option value="5">Jusqu'à 5 jours</option><option value="7">Jusqu'à 7 jours</option><option value="14">Jusqu'à 14 jours</option><option value="21">Jusqu’à 21 jours</option></select></label>
 <label>Mois de départ<select id="month" disabled title="Les périodes conseillées seront ajoutées plus tard"><option value="all">À venir</option></select></label>
 <label>Type de voyage<select id="type"><option value="all">Tous</option><option value="train">Train</option><option value="bus">Bus</option><option value="velo">Vélo</option><option value="avion">Avion</option></select></label>
 <label class="check"><input id="low" type="checkbox"/> Bas carbone uniquement</label>
 </form>
-<p class="count" id="count" aria-live="polite">{cards.length} destinations, en préparation</p>
-<div class="grid" id="cards">{cards.map(c=><article class="card" data-days={c.days??''} data-budget={c.budget??''} data-transport={c.transport.toLowerCase()} data-low={c.low===true?'yes':'unknown'} data-ready={c.slug?'yes':'no'}><div class="card-top" style={`background:${c.color}`}><span class:list={['tag',{'pending':!c.slug}]}>{c.slug?'Bas carbone':'À venir'}</span></div><div class="card-body"><h2>{c.name}</h2><p class="meta">{c.days?`${c.days} jours · ${c.transport}`:'Détails en préparation'}</p><p class="note">{c.note}</p><div class="card-bottom">{c.slug?<><strong>Voyage dès {c.budget} €*</strong><a href={`/itineraires/${c.slug}/`}>Découvrir la fiche →</a></>:<span>Fiche bientôt disponible</span>}</div></div></article>)}</div><p id="empty" class="empty">Aucun itinéraire disponible avec ces critères. Essayez d'élargir votre recherche.</p><p style="font-size:.78rem;color:var(--muted);margin-top:-40px;margin-bottom:65px">* Estimation basse saison par personne, selon les conditions décrites dans la fiche. Les destinations « À venir » ne sont pas encore ouvertes. Le filtre Avion n’affichera que les circuits proposant ce transport une fois leurs fiches renseignées.</p>
+<p class="count" id="count" aria-live="polite">{cards.length} destinations à explorer</p>
+<div class="grid" id="cards">{cards.map(c=><article class="card" data-days={c.days??''} data-budget={c.budget??''} data-transport={c.transport.toLowerCase()} data-low={c.low===true?'yes':'unknown'} data-ready={c.slug?'yes':'no'}><div class="card-top" style={`background:${c.color}`}><span class:list={['tag',{'pending':!c.slug}]}>{c.slug?'Fiche exemple':'À venir'}</span></div><div class="card-body"><h2>{c.name}</h2><p class="meta">{c.days?`${c.days} jours · ${c.transport}`:'Détails en préparation'}</p><p class="note">{c.note}</p><div class="card-bottom">{c.slug?<><strong>{c.budget!==null?`Voyage dès ${c.budget} €*`:'Budget en préparation'}</strong><a href={`/itineraires/${c.slug}/`}>Découvrir la fiche →</a></>:<span>Fiche bientôt disponible</span>}</div></div></article>)}</div><p id="empty" class="empty">Aucun itinéraire disponible avec ces critères. Essayez d'élargir votre recherche.</p><p style="font-size:.78rem;color:var(--muted);margin-top:-40px;margin-bottom:65px">* Estimation basse saison par personne, selon les conditions décrites dans la fiche. Les destinations « À venir » ne sont pas encore ouvertes. Le filtre Avion n’affichera que les circuits proposant ce transport une fois leurs fiches renseignées.</p>
 </main><footer><div class="wrap">© {new Date().getFullYear()} Les Routes Curieuses · <a href="/sur-mesure/">Créer mon carnet sur mesure</a></div></footer>
 <script>
 const form=document.getElementById('filters');
@@ -35,7 +35,7 @@ function filterCards(){
  const items=[...document.querySelectorAll('#cards .card')];let visible=0;
  for(const item of items){
   const ready=item.dataset.ready==='yes';
-  const okBudget=budget==='all'||(ready&&Number(item.dataset.budget)<=Number(budget));
+  const okBudget=budget==='all'||(ready&&item.dataset.budget!==''&&Number(item.dataset.budget)<=Number(budget));
   const okDuration=duration==='all'||(ready&&Number(item.dataset.days)<=Number(duration));
   const okType=type==='all'||(ready&&item.dataset.transport.includes(type));
   const okLow=!low||item.dataset.low==='yes';
