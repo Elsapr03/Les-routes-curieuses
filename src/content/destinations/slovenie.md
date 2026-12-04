@@ -4,7 +4,7 @@ description: "L'Europe verte, entre Alpes et Adriatique : cinq jours entre les l
 duration: 5
 transport: Train de jour + train de nuit
 travelBudget: 260
-roadbookPrice: 45
+roadbookPrice: 59
 published: true
 ---
 
