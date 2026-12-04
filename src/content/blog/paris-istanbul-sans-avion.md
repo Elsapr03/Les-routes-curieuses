@@ -46,7 +46,11 @@ Je prends pour la deuxième fois de ma vie le Nightjet qui reliait alors Paris �
 
 Cette fois-ci, je me rends compte que je suis seule dans ma cabine. Quel bonheur de pouvoir déplier les sièges pour me faire un grand lit ! Mon grand lit, avec vue sur les paysages enneigés. Un mot pour décrire l’expérience : magique.
 
-> Petite info : avec un pass Interrail, les réservations de sièges ou de couchettes dans les trains de nuit peuvent entraîner un supplément. Vérifie aussi les liaisons Nightjet disponibles à tes dates : celle que j’ai empruntée en 2025 ne doit pas être considérée comme acquise aujourd’hui.
+> **Petite info :** le Nightjet reliant directement Paris à Vienne ne circule plus depuis décembre 2025. Mais bonne nouvelle : tu peux envisager de rejoindre Vienne en train de nuit depuis Bruxelles ou Zurich, selon les liaisons disponibles à tes dates !
+>
+> Si tu voyages avec un pass Interrail, pense à prévoir un supplément pour la réservation de ta place assise, de ta couchette ou de ton lit.
+>
+> Consulte les horaires sur [Nightjet.com](https://www.nightjet.com/fr/).
 
 ### Vienne sous les lumières de Noël
 
@@ -64,7 +68,7 @@ Mon arrêt, c’était Videle. Une longue journée m’attendait, avec plusieurs
 
 ### Videle : le moment où tout part de travers
 
-Vers 8 h 30, je descends du train et là, je ressens comme un choc. Je suis dans une petite gare, avec de la brume un peu partout, des chiens errants… et une petite supérette. Je m’y dirige pour acheter à manger. Petit spoiler : j’ai fait un mauvais choix et j’ai fini malade. Il faut dire : des frites et du poulet froid… mauvaise idée.
+Vers 8 h 30, je descends du train et là, je ressens comme un choc. Je suis dans une petite gare, avec de la brume un peu partout, des chiens errants… et une petite supérette. Je m’y dirige pour acheter à manger. Petit spoiler : j’ai acheté quelque chose à manger sans vraiment savoir ce que c’était… et mon estomac n’a visiblement pas apprécié cette découverte culinaire !
 
 Je m’installe dans la gare et j’attends mon train, prévu à 11 h. Tout était en roumain, donc je ne comprenais aucune des annonces. Il y avait un panneau avec les destinations, mais je ne trouvais pas d’information sur les retards.
 
