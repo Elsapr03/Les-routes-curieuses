@@ -4,7 +4,7 @@ const { current = '' } = Astro.props;
 <header class="site-header">
   <div class="site-nav">
     <a href="/" class="site-logo" aria-label="Les Routes Curieuses, accueil">Les Routes Curieuses<span>Roadbooks & itinéraires</span></a>
-    <nav class="site-links" aria-label="Navigation principale">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu">☰ Menu</button><nav id="site-menu" class="site-links" aria-label="Navigation principale">
       <a href="/itineraires/" aria-current={current === 'itineraires' ? 'page' : undefined}>Itinéraires</a>
       <a href="/sur-mesure/" aria-current={current === 'sur-mesure' ? 'page' : undefined}>Sur mesure</a>
       <a href="/bas-carbone/" aria-current={current === 'bas-carbone' ? 'page' : undefined}>Bas carbone</a>
@@ -27,4 +27,4 @@ const { current = '' } = Astro.props;
 .site-cta:hover{background:#175064}
 @media(max-width:1050px){.site-nav{flex-wrap:wrap;padding:17px 0;gap:16px}.site-links{order:3;width:100%;gap:17px}.site-cta{margin-left:auto}}
 @media(max-width:620px){.site-nav{width:calc(100% - 36px)}.site-logo{font-size:1.35rem}.site-links{gap:13px}.site-links a{font-size:.78rem}.site-cta{font-size:.74rem;padding:10px 12px}}
-</style>
+ .menu-toggle{display:none}@media(max-width:760px){.site-nav{min-height:68px;width:calc(100% - 32px);padding:12px 0;gap:12px}.menu-toggle{display:block;background:transparent;border:1px solid #082E3D;border-radius:6px;padding:10px 12px;color:#082E3D;font:600 .85rem Raleway,Arial,sans-serif;min-height:44px}.site-cta{display:none}.site-links{display:none;flex-direction:column;align-items:stretch;gap:0}.site-links.open{display:flex}.site-links a{padding:12px 0;border-top:1px solid #E7DECF;font-size:1rem}}</style><script>document.querySelectorAll('.menu-toggle').forEach(button=>{button.addEventListener('click',()=>{const nav=document.getElementById('site-menu');const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));nav?.classList.toggle('open',open);button.textContent=open?'× Fermer':'☰ Menu';})})</script>
