@@ -164,7 +164,7 @@ Les nuits passées dans les trains et les bus remplacent des nuits d’hôtel, c
 
 ### Peut-on aller de Paris à Istanbul sans avion ?
 
-Oui. J’ai combiné des trains et un bus de nuit entre Bucarest et Istanbul. Selon tes dates, une liaison ferroviaire via Sofia peut être une option à étudier.
+Oui ! J’ai combiné des trains et un bus de nuit entre Bucarest et Istanbul. Le train de nuit direct Bucarest–Istanbul ne circule que pendant la période estivale. En dehors de cette période, tu peux envisager de passer par Sofia pour rejoindre Istanbul en train de nuit. Pense à vérifier les jours de circulation avant ton départ.
 
 ### Combien ça coûte ?
 
