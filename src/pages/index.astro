@@ -49,6 +49,7 @@ const steps = [
 .hero-photo img{width:100%;height:clamp(320px,36vw,470px);object-fit:cover}
 .hero-photo figcaption{padding:10px 8px;font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--muted);font-size:.85rem;text-align:right}
 @media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:28px;padding:36px 0}.hero h1{font-size:clamp(2.1rem,7vw,3rem)}.hero-photo{transform:none}.hero-photo img{height:clamp(220px,55vw,350px)}}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:white;background:#082E3D;min-height:clamp(520px,72vh,780px);display:flex;align-items:center}.hero::before{display:block;position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,rgba(8,30,39,.84),rgba(8,30,39,.45) 55%,rgba(8,30,39,.12)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat}.hero-inner{display:block;padding:70px 0}.hero-copy{max-width:680px}.hero h1{color:white;font-size:clamp(2.5rem,4.6vw,4.6rem);line-height:1.12}.hero p.lead{color:white;max-width:580px}.hero .button{background:#FAF6EF;color:#082E3D;border-color:#FAF6EF}.hero .button.secondary{background:transparent;color:white;border-color:white}.hero .button.secondary:hover{background:#082E3D;color:white}@media(max-width:620px){.hero{min-height:540px}.hero-inner{padding:48px 0}.hero h1{font-size:clamp(2.1rem,8vw,3rem)}.hero::before{background:linear-gradient(90deg,rgba(8,30,39,.83),rgba(8,30,39,.42)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=85') center/cover no-repeat}}
 </style>
 </head>
 <body>
@@ -60,7 +61,7 @@ const steps = [
         <h1 id="hero-title">Le monde ne se découvre pas toujours par le chemin le plus connu.</h1>
         <p class="lead">Des itinéraires originaux et des carnets de voyage personnalisés pour explorer le monde autrement, à ton rythme et selon ton budget.</p>
         <div class="actions"><a class="button" href="/itineraires/">Explorer les idées de voyage</a><a class="button secondary" href="/sur-mesure/">Créer mon voyage sur mesure</a></div>
-      </div><figure class="hero-photo"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=85" alt="Paysage de montagnes au coucher du soleil" fetchpriority="high" /><figcaption>Le goût des chemins inattendus</figcaption></figure></div>
+      </div></div>
     </section>
     <section class="intro" aria-label="Les engagements"><div class="wrap intro-grid">
       <div class="intro-item"><strong>Petit budget</strong><span>Des dépenses estimées pour préparer votre départ.</span></div>
