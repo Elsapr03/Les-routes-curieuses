@@ -130,7 +130,7 @@ Le récit touche à sa fin : après Vienne, je monte dans un train vers Francfor
 
 ## Ce que je ferais autrement : passer par Sofia
 
-À mes dates, je n’avais pas trouvé de train de nuit direct entre Bucarest et Istanbul. Avec le recul, j’aurais envisagé de rejoindre Sofia pour prendre le train de nuit vers Istanbul, comme je l’avais imaginé au départ. Vérifie les liaisons et les jours de circulation pour tes propres dates avant de choisir cette option.
+À cette période de l’année, le train de nuit direct entre Bucarest et Istanbul ne circulait pas. Avec le recul, j’aurais envisagé de rejoindre Sofia pour prendre le train de nuit vers Istanbul, comme je l’avais imaginé au départ. Vérifie les liaisons et les jours de circulation pour tes propres dates avant de choisir cette option.
 
 ## Combien coûte un Paris–Istanbul sans avion ?
 
