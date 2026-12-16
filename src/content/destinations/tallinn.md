@@ -28,9 +28,11 @@ Explore le marché du côté de la gare, ses antiquaires, ses friperies et son e
 
 Pulla Bakery, Fersen et l’auberge The Monk font partie des adresses que je retiens de mon séjour.
 
-## Un aperçu de mes dépenses
+## Quel budget prévoir pour Tallinn ?
 
-J’ai payé 200 € pour les billets d’avion et 48 € pour trois nuits en auberge. Toutes mes visites étaient gratuites, soit 248 € hors repas, transports locaux et autres dépenses. Ce montant est un retour d’expérience, pas un tarif garanti.
+Une escapade accessible, à adapter à tes envies et à ton niveau de confort.
+
+Le budget de ton séjour dépendra de ta ville de départ, de tes dates, du type d’hébergement choisi et des activités que tu souhaites découvrir. Une estimation personnalisée pourra être établie en fonction de ton projet.
 
 ## Une destination que j’ai testée
 
@@ -38,6 +40,15 @@ Retrouve mon récit, mes impressions et mes bonnes adresses dans [mon article su
 
 Tu as davantage de temps ? Un combiné avec Riga et Vilnius peut aussi être étudié dans le cadre d’un voyage sur mesure.
 
-## Ton carnet personnalisé
+## Ton carnet personnalisé — 49 € par dossier
 
-Je peux adapter cette escapade à tes dates, ton point de départ, ton hébergement et tes envies. La prestation d’adaptation est de **49 € par dossier** pour deux à trois jours, hors dépenses de voyage et réservations. Le parcours détaillé et les horaires seront préparés selon ton séjour.
+Pour une escapade de deux à trois jours, je personnalise cet itinéraire selon tes dates, ton budget et tes envies.
+
+Ton carnet comprend :
+
+- Un programme détaillé jour par jour.
+- Une sélection de transports et d’hébergements.
+- Des bonnes adresses et des découvertes locales.
+- Des conseils pratiques pour ton séjour.
+
+Les dépenses de voyage et les réservations ne sont pas comprises dans la prestation.
