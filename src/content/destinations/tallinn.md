@@ -7,48 +7,25 @@ roadbookPrice: 49
 published: true
 ---
 
-## Une petite capitale qui mérite le détour
+## Pourquoi Tallinn ?
 
-J’ai découvert Tallinn en décembre, pendant trois jours. Mon coup de cœur ? Mes premiers pas dans la vieille ville. Deux à trois jours suffisent pour une première découverte à ton rythme.
+### Une vieille ville pleine de charme
+Des ruelles médiévales, la cathédrale Alexandre-Nevski et les points de vue sur les toits de la capitale estonienne. En décembre, le marché de Noël ajoute une atmosphère intimiste et festive.
 
-## Ton escapade en trois jours
+### Entre culture et bord de mer
+Le palais rose de Kadriorg, son parc et les promenades au bord de la Baltique permettent de découvrir une autre facette de Tallinn.
 
-Voici une proposition de parcours inspirée de mon séjour, à adapter à tes dates et à tes envies.
+## Un aperçu de l'itinéraire
+
+Le déroulé complet, les hébergements et les bons plans sur place seront précisés dans votre carnet personnalisé. Ce parcours peut être adapté sur deux ou trois jours.
 
 ### Jour 1 — Au cœur de la vieille ville
-Flâne dans les ruelles médiévales, découvre la cathédrale Alexandre-Nevski et le point de vue de Patkuli. En décembre, profite du marché de Noël sur la place principale selon ses dates d’ouverture.
+Flâner dans les ruelles, découvrir la cathédrale Alexandre-Nevski et le point de vue de Patkuli. En décembre, profiter du marché de Noël selon ses dates d'ouverture.
 
-### Jour 2 — Une autre facette de Tallinn
-Découvre le palais rose de Kadriorg et son parc, puis profite d’une promenade au bord de la Baltique. Les visites intérieures sont facultatives et peuvent être payantes.
+### Jour 2 — Kadriorg et la Baltique
+Découvrir le palais de Kadriorg et son parc, puis profiter d'une promenade le long du littoral.
 
 ### Jour 3 — Les dernières découvertes
-Explore le marché du côté de la gare, ses antiquaires, ses friperies et son espace de restauration. Prends le temps de goûter au pain noir estonien, le must leib.
+Explorer le marché près de la gare, ses antiquaires et ses friperies, goûter aux spécialités locales et profiter des derniers instants avant le retour.
 
-## Mes bonnes adresses
-
-Pulla Bakery, Fersen et l’auberge The Monk font partie des adresses que je retiens de mon séjour.
-
-## Quel budget prévoir pour Tallinn ?
-
-Une escapade accessible, à adapter à tes envies et à ton niveau de confort.
-
-Le budget de ton séjour dépendra de ta ville de départ, de tes dates, du type d’hébergement choisi et des activités que tu souhaites découvrir. Une estimation personnalisée pourra être établie en fonction de ton projet.
-
-## Une destination que j’ai testée
-
-Retrouve mon récit, mes impressions et mes bonnes adresses dans [mon article sur Tallinn en décembre](/blog/week-end-tallinn-decembre/).
-
-Tu as davantage de temps ? Un combiné avec Riga et Vilnius peut aussi être étudié dans le cadre d’un voyage sur mesure.
-
-## Ton carnet personnalisé — 49 € par dossier
-
-Pour une escapade de deux à trois jours, je personnalise cet itinéraire selon tes dates, ton budget et tes envies.
-
-Ton carnet comprend :
-
-- Un programme détaillé jour par jour.
-- Une sélection de transports et d’hébergements.
-- Des bonnes adresses et des découvertes locales.
-- Des conseils pratiques pour ton séjour.
-
-Les dépenses de voyage et les réservations ne sont pas comprises dans la prestation.
+[Retrouvez mon carnet de voyage à Tallinn](/blog/week-end-tallinn-decembre/) pour découvrir mon expérience et mes bonnes adresses.
