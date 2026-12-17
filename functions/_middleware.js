@@ -1,0 +1,30 @@
+const enc=new TextEncoder();
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+const equal=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0;};
+async function sign(value,secret){const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',key,enc.encode(value)));}
+function configured(env){return typeof env.ADMIN_PASSWORD==='string'&&env.ADMIN_PASSWORD.length>=24&&typeof env.ADMIN_SESSION_SECRET==='string'&&env.ADMIN_SESSION_SECRET.length>=32&&env.ADMIN_PASSWORD!==env.ADMIN_SESSION_SECRET;}
+export async function onRequest(ctx){
+ const {request,env,next}=ctx;const url=new URL(request.url);const path=url.pathname;
+ if(!/^\/(administration|api\/admin)(\/|$)/.test(path))return next();
+ const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
+ if(!configured(env))return new Response('Administration privée : configuration requise.',{status:503,headers});
+ const cookie=request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-lrc=([^;]+)/)?.[1]||'';
+ const [expiry,signature]=cookie.split('.');
+ const valid=!!signature&&/^\d+$/.test(expiry)&&Number(expiry)>Date.now()&&equal(signature,await sign(expiry+'|'+url.host,env.ADMIN_SESSION_SECRET));
+ if(path==='/administration/logout'&&request.method==='POST'&&request.headers.get('Origin')===url.origin)return new Response(null,{status:303,headers:{...headers,Location:'/administration/','Set-Cookie':'__Host-lrc=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0'}});
+ if(path==='/administration/login'&&request.method==='POST'){
+ if(request.headers.get('Origin')!==url.origin)return new Response('Origine interdite',{status:403,headers});
+ if(Number(request.headers.get('Content-Length')||0)>4096)return new Response('Requête trop grande',{status:413,headers});
+ let password;try{password=(await request.formData()).get('password')}catch{return new Response('Requête invalide',{status:400,headers});}
+ if(typeof password==='string'&&password.length<=512&&equal(await sign(password,env.ADMIN_SESSION_SECRET),await sign(env.ADMIN_PASSWORD,env.ADMIN_SESSION_SECRET))){
+ const expiry=String(Date.now()+4*3600000);const token=expiry+'.'+await sign(expiry+'|'+url.host,env.ADMIN_SESSION_SECRET);
+ return new Response(null,{status:303,headers:{...headers,Location:'/administration/','Set-Cookie':'__Host-lrc='+token+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=14400'}});
+ }
+ return new Response('Connexion refusée. Retourne à la page précédente.',{status:403,headers});
+ }
+ if(!valid){
+ if(path.startsWith('/api/'))return Response.json({error:'Accès réservé'},{status:403,headers});
+ return new Response('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les Routes Curieuses — Connexion</title><style>body{background:#faf6ef;color:#082e3d;font:17px system-ui;display:grid;place-items:center;min-height:90vh;margin:0}main{width:min(85%,380px)}input,button{box-sizing:border-box;width:100%;padding:14px;margin:12px 0;font:inherit}button{background:#082e3d;color:white;border:0;border-radius:6px}</style><main><h1>Les Routes Curieuses</h1><p>Mon espace professionnel</p><form method="post" action="/administration/login"><label for="password">Mot de passe privé</label><input id="password" name="password" type="password" autocomplete="current-password" required><button>Me connecter</button></form></main></html>',{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'"}});
+ }
+ ctx.data.adminAuthenticated=true;const response=await next();const result=new Response(response.body,response);result.headers.set('Cache-Control','no-store');return result;
+}
