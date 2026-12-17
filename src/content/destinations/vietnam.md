@@ -5,7 +5,7 @@ description: >-
   rencontres et découvertes gourmandes.
 duration: 16
 transport: Avion, train et bus
-cover: /images/DSC06633.JPG
+cover: /images/IMG_20260923_181547.jpg
 roadbookPrice: 119
 published: true
 ---
