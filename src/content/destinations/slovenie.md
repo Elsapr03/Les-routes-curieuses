@@ -1,13 +1,18 @@
 ---
 title: Slovénie
-description: "L'Europe verte, entre Alpes et Adriatique : cinq jours entre les lacs alpins, Ljubljana et les paysages des Alpes juliennes, avec un trajet en train de jour et de nuit."
+description: >-
+  L'Europe verte, entre Alpes et Adriatique : cinq jours entre les lacs alpins,
+  Ljubljana et les paysages des Alpes juliennes, avec un trajet en train de jour
+  et de nuit.
 duration: 5
 transport: Train de jour + train de nuit
+gallery:
+  - /images/IMG_20260515_191630.jpg
+  - /images/IMG_20260517_192154.jpg
 travelBudget: 260
 roadbookPrice: 59
 published: true
 ---
-
 ## Pourquoi la Slovénie ?
 
 ### Les Alpes juliennes
