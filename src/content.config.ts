@@ -23,6 +23,8 @@ const destinations = defineCollection({
     cover: z.string().optional(),
     travelBudget: z.number().optional(),
     roadbookPrice: z.number().optional(),
+    category: z.enum(['city-trip','france','aventure','bas-carbone']).optional(),
+    gallery: z.array(z.string()).optional(),
     published: z.boolean().default(false),
   }),
 });
