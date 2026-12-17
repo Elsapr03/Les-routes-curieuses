@@ -7,7 +7,10 @@ export async function onRequest(ctx){
  const {request,env,next}=ctx;const url=new URL(request.url);const path=url.pathname;
  if(!/^\/(administration|api\/admin)(\/|$)/.test(path))return next();
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
- if(!configured(env))return new Response('Administration privée : configuration requise.',{status:503,headers});
+ if(!configured(env)){
+ const reason=typeof env.ADMIN_PASSWORD!=='string'?'P01':env.ADMIN_PASSWORD.length<24?'P02':typeof env.ADMIN_SESSION_SECRET!=='string'?'S01':env.ADMIN_SESSION_SECRET.length<32?'S02':'S03';
+ return new Response('Administration privée : configuration requise. Code diagnostic : '+reason,{status:503,headers});
+ }
  const cookie=request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-lrc=([^;]+)/)?.[1]||'';
  const [expiry,signature]=cookie.split('.');
  const valid=!!signature&&/^\d+$/.test(expiry)&&Number(expiry)>Date.now()&&equal(signature,await sign(expiry+'|'+url.host,env.ADMIN_SESSION_SECRET));
