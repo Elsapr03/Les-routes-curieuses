@@ -29,9 +29,8 @@ content:
         required: true
       - name: category
         label: Catégorie
-        type: select
-        options:
-          values: [Récits de voyage, Petit budget, Bas carbone, Voyage en solo, Bonnes adresses]
+        type: string
+        description: Exemple — Les petites pépites de France, City trip, Carnet de voyage
       - name: cover
         label: Photographie de couverture
         type: image
@@ -58,6 +57,12 @@ content:
         label: Présentation
         type: text
         required: true
+      - name: category
+        label: Famille de voyage
+        type: select
+        options:
+          values: [city-trip, france, aventure, bas-carbone]
+        description: Choisir city-trip, france, aventure ou bas-carbone.
       - name: duration
         label: Durée (jours)
         type: number
@@ -67,16 +72,20 @@ content:
       - name: cover
         label: Photographie
         type: image
+      - name: gallery
+        label: Galerie de photographies
+        type: image
+        list: true
       - name: travelBudget
-        label: Budget voyage indicatif en euros
+        label: Budget voyage indicatif par personne (€), hors prestation
         type: number
       - name: roadbookPrice
-        label: Prix du PDF en euros
+        label: Tarif du roadbook adapté par dossier (€)
         type: number
       - name: published
-        label: Afficher sur le site
+        label: Publier la destination (désactivé = brouillon)
         type: boolean
         default: false
       - name: body
-        label: Programme et informations
+        label: Pourquoi cette destination ? Programme jour par jour
         type: rich-text
