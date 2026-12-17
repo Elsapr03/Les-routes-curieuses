@@ -8,7 +8,7 @@ transport: Train de jour + train de nuit
 gallery:
   - /images/IMG_20260515_191630.jpg
   - /images/IMG_20260517_192154.jpg
-travelBudget: 260
+travelBudget: 487
 roadbookPrice: 59
 published: true
 ---
