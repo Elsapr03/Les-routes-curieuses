@@ -1,9 +1,9 @@
 ---
 const tabs = [
-  { id: 'blog', label: 'Blog' },
-  { id: 'roadbooks', label: 'Roadbooks' },
+  { id: 'blog', label: 'Blog (démo)' },
+  { id: 'roadbooks', label: 'Roadbooks (démo)' },
   { id: 'sur-mesure', label: 'Demandes et ventes' },
-  { id: 'contacts', label: 'Contacts' },
+  { id: 'contacts', label: 'Contacts (démo)' },
 ];
 ---
 <!doctype html>
@@ -130,7 +130,7 @@ h1{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.05;margin:8px 0 12px}
 .sidebar .tab{color:#e9efed}.sidebar .tab.active{color:#082e3d;background:#fffdf8}
 .hero{padding:18px 0 12px}.hero h1{font-size:clamp(2rem,4vw,3rem)}
 @media(max-width:650px){.request-tools{grid-template-columns:1fr}.sidebar{position:static}.admin{grid-template-columns:1fr}#real-requests article{padding:16px}}
-</style>
+.cms-link{display:block;text-decoration:none}.cms-link:hover{background:#ffffff18}.cms-hub{background:#fffdf8;border:1px solid #dddcd4;border-radius:12px;padding:20px;margin:0 0 24px}.cms-hub h2{margin:0 0 6px;font-size:1.5rem}.cms-hub a{display:inline-block;text-decoration:none;margin-top:8px}</style>
 </head>
 <body><form method="post" action="/administration/logout" style="text-align:right;padding:12px 24px 0"><button class="secondary" type="submit">Me déconnecter</button></form>
 <header class="shell topbar">
@@ -157,9 +157,14 @@ h1{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.05;margin:8px 0 12px}
       {tabs.map((tab, index) => (
         <button class:list={['tab',{active:index===0}]} type="button" data-tab={tab.id}>{tab.label}</button>
       ))}
+      <div style="border-top:1px solid #ffffff44;margin:16px 0 8px;padding:12px 10px 0;color:#e9efed;font-size:.75rem;letter-spacing:.08em">CONTENUS DU SITE</div>
+      <a class="tab cms-link" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Blog, itinéraires et médias ↗</a>
+      <a class="tab cms-link" href="/blog/" target="_blank" rel="noopener">Voir le blog ↗</a>
+      <a class="tab cms-link" href="/itineraires/" target="_blank" rel="noopener">Voir les itinéraires ↗</a>
     </nav>
 
     <div>
+      <section class="cms-hub"><p class="eyebrow">Publication du site</p><h2>Mes articles, itinéraires et photos</h2><p>Utilise Pages CMS pour modifier les vrais contenus et importer tes photos. Sélectionne Les-routes-curieuses, branche test/bas-carbone. Les rubriques démo ci-dessous ne publient rien.</p><a class="primary" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Ouvrir mon éditeur de site ↗</a></section>
       <section class="panel active" id="panel-blog">
         <div class="panel-head">
           <div><p class="eyebrow">Contenus éditoriaux</p><h2>Blog</h2><p>Écrire, mettre en forme et retrouver tous les anciens articles.</p></div>
