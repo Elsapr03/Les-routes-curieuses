@@ -1,12 +1,14 @@
 ---
 title: Tallinn
-description: "Une escapade au cœur des pays baltes, entre ruelles médiévales, découvertes gourmandes et balades au bord de la Baltique."
+description: >-
+  Une escapade au cœur des pays baltes, entre ruelles médiévales, découvertes
+  gourmandes et balades au bord de la Baltique.
 duration: 3
 transport: Avion et déplacements locaux
+cover: /images/Tallinn/IMG_20261206_081336.jpg
 roadbookPrice: 49
 published: true
 ---
-
 ## Pourquoi Tallinn ?
 
 ### Une vieille ville pleine de charme
