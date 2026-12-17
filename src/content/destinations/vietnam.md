@@ -1,12 +1,14 @@
 ---
 title: Vietnam
-description: "Des montagnes du nord aux lanternes de Hoi An, une aventure entre nature, rencontres et découvertes gourmandes."
+description: >-
+  Des montagnes du nord aux lanternes de Hoi An, une aventure entre nature,
+  rencontres et découvertes gourmandes.
 duration: 16
 transport: Avion, train et bus
+cover: /images/DSC06633.JPG
 roadbookPrice: 119
 published: true
 ---
-
 ## Une grande aventure au Vietnam
 
 Un circuit imaginé à partir de mon expérience personnelle, enrichi de nouvelles étapes. Cette fiche est un exemple en préparation : le parcours et les temps de trajet restent à affiner.
