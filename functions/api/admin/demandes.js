@@ -6,6 +6,13 @@ export async function onRequest({request,env,data}){
  const {results}=await env.DB.prepare('SELECT * FROM demandes ORDER BY created_at DESC LIMIT 200').all();
  return json(results);
  }
+ if(['POST','DELETE'].includes(request.method)){
+ if(request.headers.get('Origin')!==new URL(request.url).origin)return json({error:'Origine interdite'},403);
+ if(request.method==='POST'){
+ await env.DB.prepare("INSERT OR IGNORE INTO demandes (id,offre,prenom,email,destination,reponses,montant_centimes) VALUES (?,?,?,?,?,?,?)").bind('test-tallinn','adaptation','Camille Test','camille@example.invalid','Tallinn',JSON.stringify({test:true,duree:3,voyageurs:2}),4900).run();
+ }else await env.DB.prepare("DELETE FROM demandes WHERE id=?").bind('test-tallinn').run();
+ return json({ok:true});
+ }
  if(request.method==='PATCH'){
  if(request.headers.get('Origin')!==new URL(request.url).origin)return json({error:'Origine interdite'},403);
  let d;try{d=await request.json()}catch{return json({error:'Données invalides'},400)}
