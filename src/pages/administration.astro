@@ -116,9 +116,23 @@ h1{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.05;margin:8px 0 12px}
   .request,.contact-row{grid-template-columns:1fr}
   .card,.form-card{padding:16px}
 }
+/* Administration: dynamic request cards also need global styles */
+#real-requests{display:grid;gap:18px;margin-top:22px}
+#real-requests article{background:#fffdf8;border:1px solid #dddcd4;border-radius:14px;padding:24px;box-shadow:0 4px 16px #082e3d09}
+#real-requests h3{font-size:1.55rem;margin:0 0 8px}
+#real-requests label{font-weight:600;color:#082e3d}
+#real-requests input,#real-requests select,#real-requests textarea,#request-search,#request-filter{display:block;width:100%;padding:11px 12px;border:1px solid #c9d0ce;border-radius:7px;background:white;margin:6px 0 12px;font:inherit}
+#real-requests textarea{min-height:90px}
+#real-requests details{background:#f4f3ed;padding:12px;border-radius:8px;margin:12px 0}
+#real-requests button{background:#082e3d;color:white;border:0;border-radius:7px;padding:12px 18px;font:inherit;font-weight:700}
+.request-tools{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:18px 0}
+.sidebar{background:#082e3d;border:0;padding:16px}
+.sidebar .tab{color:#e9efed}.sidebar .tab.active{color:#082e3d;background:#fffdf8}
+.hero{padding:18px 0 12px}.hero h1{font-size:clamp(2rem,4vw,3rem)}
+@media(max-width:650px){.request-tools{grid-template-columns:1fr}.sidebar{position:static}.admin{grid-template-columns:1fr}#real-requests article{padding:16px}}
 </style>
 </head>
-<body>
+<body><form method="post" action="/administration/logout" style="text-align:right;padding:12px 24px 0"><button class="secondary" type="submit">Me déconnecter</button></form>
 <header class="shell topbar">
   <a href="/" class="brand">Les Routes Curieuses</a>
   <div class="top-actions">
@@ -243,7 +257,7 @@ h1{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.05;margin:8px 0 12px}
           <div><p class="eyebrow">Demandes clients</p><h2>Demandes et ventes</h2><p>Suivre les demandes, les étapes de préparation, les échéances et les notes.</p></div>
         </div>
         <div class="stats"><div class="stat"><strong id="count-new">—</strong><span>Nouvelles demandes</span></div><div class="stat"><strong id="count-active">—</strong><span>Dossiers actifs</span></div><div class="stat"><strong id="count-paid">—</strong><span>Prestations intégralement réglées</span></div></div>
-<p id="requests-message" role="status">Connexion au service sécurisé…</p><button class="secondary" id="requests-refresh" type="button">Actualiser les demandes</button><button class="secondary" id="requests-test" type="button">Créer le dossier fictif</button> <button class="secondary" id="requests-delete-test" type="button">Supprimer le dossier fictif</button><div class="list" id="real-requests"></div>
+<div class="request-tools"><label>Rechercher un dossier<input id="request-search" type="search" placeholder="Nom, destination, e-mail" /></label><label>Filtrer les dossiers<select id="request-filter"><option value="">Tous les statuts</option><option value="nouvelle">Nouvelles demandes</option><option value="contactee">Contactées</option><option value="devis">Devis</option><option value="acceptee">Acceptées</option><option value="en-cours">En cours</option><option value="livree">Livrées</option><option value="cloturee">Clôturées</option></select></label></div><p id="requests-message" role="status">Connexion au service sécurisé…</p><button class="secondary" id="requests-refresh" type="button">Actualiser les demandes</button><button class="secondary" id="requests-test" type="button">Créer le dossier fictif</button> <button class="secondary" id="requests-delete-test" type="button">Supprimer le dossier fictif</button><div class="list" id="real-requests"></div>
 <script is:inline>
 (function(){
 const $=id=>document.getElementById(id);
@@ -261,15 +275,18 @@ $('count-new').textContent=rows.filter(x=>x.statut==='nouvelle').length;
 $('count-active').textContent=rows.filter(x=>!['nouvelle','cloturee','livree'].includes(x.statut)).length;
 $('count-paid').textContent=euro(rows.filter(x=>x.paiement==='regle').reduce((s,x)=>s+(x.montant_centimes||0),0));
 $('requests-message').textContent=rows.length?rows.length+' dossiers affichés (200 derniers au maximum).':'Aucune demande reçue.';
-for(const d of rows){const a=el('article',undefined,root);a.className='item';el('h3',d.prenom+' — '+(d.destination||'Destination à définir'),a);el('p',d.offre+' · '+d.created_at,a);el('p',d.email,a);
+for(const d of rows){const a=el('article',undefined,root);a.className='item';a.dataset.search=[d.prenom,d.destination,d.email].join(' ').toLowerCase();a.dataset.status=d.statut;el('h3',d.prenom+' — '+(d.destination||'Destination à définir'),a);el('p',d.offre+' · '+d.created_at,a);el('p',d.email,a);
 const detail=el('details',undefined,a);el('summary','Réponses au questionnaire',detail);let answers;try{answers=JSON.parse(d.reponses)}catch{answers=d.reponses}const pre=el('pre',typeof answers==='string'?answers:JSON.stringify(answers,null,2),detail);pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';
 const status=select(labels,d.statut,field('Statut du dossier',a));const pay=select(payments,d.paiement,field('Règlement (suivi manuel)',a));const amount=el('input',undefined,field('Montant du devis (€)',a));amount.type='number';amount.min='0';amount.step='0.01';amount.value=d.montant_centimes===null?'':d.montant_centimes/100;
 const notes=el('textarea',undefined,field('Notes privées',a));notes.value=d.notes||'';notes.maxLength=5000;notes.style.width='100%';
 const b=el('button','Enregistrer le dossier',a);b.className='primary';b.type='button';const msg=el('p','',a);msg.setAttribute('role','status');
 b.onclick=async()=>{if(!amount.checkValidity()){amount.reportValidity();return;}b.disabled=true;try{const response=await fetch('/api/admin/demandes',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:d.id,statut:status.value,paiement:pay.value,montant_centimes:amount.value===''?null:Math.round(Number(amount.value)*100),notes:notes.value})});if(!response.ok)throw Error();await load();}catch{msg.textContent='Enregistrement impossible. Réessaie.';}finally{b.disabled=false;}};
 }
+applyFilters();
 }catch(e){$('requests-message').textContent=e.message||'Connexion impossible.';}
 }
+function applyFilters(){const q=$('request-search').value.trim().toLowerCase(),s=$('request-filter').value;for(const a of $('real-requests').children)a.hidden=!(a.dataset.search.includes(q)&&(!s||a.dataset.status===s));}
+$('request-search').addEventListener('input',applyFilters);$('request-filter').addEventListener('change',applyFilters);
 async function testAction(method){try{const r=await fetch('/api/admin/demandes',{method});if(!r.ok)throw Error();await load();}catch{$('requests-message').textContent='Action de test impossible.';}}
 $('requests-test').addEventListener('click',()=>testAction('POST'));
 $('requests-delete-test').addEventListener('click',()=>testAction('DELETE'));
@@ -311,7 +328,7 @@ function showTab(name){
   history.replaceState(null,'',`#${name}`);
 }
 $$('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-const initial=location.hash.slice(1); if(['blog','roadbooks','sur-mesure','contacts'].includes(initial)) showTab(initial);
+const initial=location.hash.slice(1); if(['blog','roadbooks','sur-mesure','contacts'].includes(initial)) showTab(initial); else showTab('sur-mesure');
 
 function blocksToHtml(blocks){
   if(!Array.isArray(blocks)) return '';
