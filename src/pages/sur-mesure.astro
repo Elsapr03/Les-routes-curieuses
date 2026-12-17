@@ -29,4 +29,15 @@ const transports = ['Sans préférence','Train','Bus','Bateau','Vélo','Avion po
 <aside class="aside"><h2>Dès 99 € par dossier</h2><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th>Durée</th><th>Adapté</th><th>Sur mesure</th></tr></thead><tbody><tr><td>1–3 jours</td><td>49 €</td><td>99 €</td></tr><tr><td>4–7 jours</td><td>59 €</td><td>149 €</td></tr><tr><td>8–14 jours</td><td>89 €</td><td>249 €</td></tr><tr><td>15–21 jours</td><td>119 €</td><td>349 €</td></tr><tr><td>Plus de 21 jours</td><td>Sur devis</td><td>Sur devis</td></tr></tbody></table><p>Tarifs par dossier pour un itinéraire commun, hors dépenses de voyage. Tarif confirmé avant commande.</p><h2>Pas encore d'idée précise ?</h2><p>C'est aussi un point de départ ! Une envie de nature, de rencontres, de villes à explorer ou de découvertes inattendues suffit pour commencer à imaginer un voyage.</p><p><strong>Comment ça fonctionnera ?</strong> Votre demande sera étudiée, puis vous pourrez échanger sur votre projet et recevoir une proposition avant toute commande.</p></aside>
 </div>
 </main><footer><div class="wrap">© {new Date().getFullYear()} Les Routes Curieuses · Site en cours de préparation</div></footer>
-</body></html>
+<script is:inline>
+(()=>{if(new URLSearchParams(location.search).get('test')!=='1')return;
+const f=document.querySelector('#wizard'),b=document.getElementById('send');
+const note=document.createElement('p');note.textContent='TEST PRIVÉ : données fictives uniquement, adresse @example.invalid. Connecte-toi à ton administration avant de tester.';f.prepend(note);
+b.disabled=false;b.textContent='Envoyer une demande fictive';b.style.opacity='1';b.type='button';
+const msg=document.createElement('p');msg.setAttribute('role','status');b.after(msg);
+b.addEventListener('click',async()=>{if(!f.checkValidity()){msg.textContent='Vérifie les champs obligatoires.';return;}
+const a=Object.create(null);for(const e of f.querySelectorAll('input,select,textarea')){if(e.disabled||(['radio','checkbox'].includes(e.type)&&!e.checked))continue;const k=e.name||e.id;if(!k)continue;const v=e.type==='checkbox'&&!e.name?'Oui':e.value;if(k in a)a[k]=[].concat(a[k],v);else a[k]=v;}
+if(!a.prenom||!String(a.email||'').endsWith('@example.invalid')){msg.textContent='Prénom fictif et adresse @example.invalid obligatoires.';return;}
+b.disabled=true;try{const r=await fetch('/api/admin/questionnaire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({offre:'sur-mesure',reponses:a})});const d=await r.json();if(!r.ok)throw Error(d.error);msg.textContent='Demande fictive enregistrée ! Retrouve-la dans Demandes et ventes.';}catch(e){msg.textContent=e.message||'Envoi impossible.';b.disabled=false;}});
+})();
+</script></body></html>
