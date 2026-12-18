@@ -6,6 +6,7 @@ description: >-
 duration: 3
 transport: Avion et déplacements locaux
 cover: /images/Tallinn/IMG_20261206_081336.jpg
+travelBudget: 373
 roadbookPrice: 49
 published: true
 ---
@@ -16,6 +17,10 @@ Des ruelles médiévales, la cathédrale Alexandre-Nevski et les points de vue s
 
 ### Entre culture et bord de mer
 Le palais rose de Kadriorg, son parc et les promenades au bord de la Baltique permettent de découvrir une autre facette de Tallinn.
+
+## Budget indicatif
+
+373 € par personne pour 4 jours et 3 nuits au départ de Paris, en auberge : vols, transports locaux, hébergement, repas et marge pour les imprévus. Activités payantes facultatives en supplément. Tarif à actualiser selon les dates. Roadbook adapté : 49 € par dossier, hors dépenses de voyage.
 
 ## Un aperçu de l'itinéraire
 
