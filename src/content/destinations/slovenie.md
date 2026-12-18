@@ -8,7 +8,7 @@ transport: Train de jour + train de nuit
 gallery:
   - /images/IMG_20260515_191630.jpg
   - /images/IMG_20260517_192154.jpg
-travelBudget: 487
+travelBudget: 505
 roadbookPrice: 59
 published: true
 ---
@@ -53,6 +53,10 @@ Flâne dans le centre historique, le long des berges et dans les espaces verdoya
 ### Jour 5 — Retour en France
 
 Termine ton aventure en train. Les correspondances et les réservations seront adaptées à tes dates.
+
+## Budget voyage indicatif
+
+Prévois 505 € par personne : transports aller-retour et locaux, hébergements, repas, activités et visites, ainsi qu'une marge de 50 € pour les imprévus. Cette estimation varie selon tes dates et tes choix de confort. La personnalisation du roadbook est facturée séparément.
 
 ## Ton carnet de voyage personnalisé
 
