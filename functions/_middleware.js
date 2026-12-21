@@ -5,6 +5,17 @@ async function sign(value,secret){const key=await crypto.subtle.importKey('raw',
 function configured(env){return typeof env.ADMIN_PASSWORD==='string'&&env.ADMIN_PASSWORD.length>=24&&typeof env.ADMIN_SESSION_SECRET==='string'&&env.ADMIN_SESSION_SECRET.length>=32&&env.ADMIN_PASSWORD!==env.ADMIN_SESSION_SECRET;}
 export async function onRequest(ctx){
  const {request,env,next}=ctx;const url=new URL(request.url);const path=url.pathname;
+ // Fail closed on production and unrecognized deployment hosts until explicitly opened.
+ const previewHost=url.hostname==='test-bas-carbone.les-routes-curieuses.pages.dev';
+ if(!previewHost&&env.SITE_PUBLIC!=='1'){
+ const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'};
+ const password=env.SITE_PREVIEW_PASSWORD;
+ if(typeof password!=='string'||password.length<24||!configured(env)||password===env.ADMIN_PASSWORD)return new Response('Site en préparation.',{status:503,headers});
+ const auth=request.headers.get('Authorization')||'';let supplied='';
+ try{if(auth.startsWith('Basic ')&&auth.length<4096){const decoded=new TextDecoder().decode(Uint8Array.from(atob(auth.slice(6)),c=>c.charCodeAt(0)));if(decoded.startsWith('preview:'))supplied=decoded.slice(8);}}catch{}
+ if(!supplied||!equal(await sign(supplied,env.ADMIN_SESSION_SECRET),await sign(password,env.ADMIN_SESSION_SECRET)))return new Response('Site en préparation — accès privé.',{status:401,headers:{...headers,'WWW-Authenticate':'Basic realm="Les Routes Curieuses - Preview", charset="UTF-8"'}});
+ }
+
  if(/^\/(?:mentions-legales)(?:\/|\.html)?$/i.test(path)){
  const response=await next();if(!response.ok||!response.headers.get('Content-Type')?.includes('text/html'))return response;
  const rewriter=new HTMLRewriter();for(const [selector,value] of [['#legal-address',env.LEGAL_ADDRESS],['#legal-phone',env.LEGAL_PHONE]]){if(typeof value==='string'&&value.trim())rewriter.on(selector,{element(e){e.setInnerContent(value.trim());}});}const rewritten=rewriter.transform(response);const result=new Response(rewritten.body,rewritten);result.headers.set('Cache-Control','no-store');return result;
