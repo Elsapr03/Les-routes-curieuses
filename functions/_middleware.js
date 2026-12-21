@@ -5,6 +5,7 @@ async function sign(value,secret){const key=await crypto.subtle.importKey('raw',
 function configured(env){return typeof env.ADMIN_PASSWORD==='string'&&env.ADMIN_PASSWORD.length>=24&&typeof env.ADMIN_SESSION_SECRET==='string'&&env.ADMIN_SESSION_SECRET.length>=32&&env.ADMIN_PASSWORD!==env.ADMIN_SESSION_SECRET;}
 export async function onRequest(ctx){
  const {request,env,next}=ctx;const url=new URL(request.url);const path=url.pathname;
+ if(/^\/(?:gestion-privee|apercu-gestion|api\/admin-demandes|api\/demandes)(?:\/|\.html$|$)/i.test(path))return new Response('Cette ancienne interface a été retirée.',{status:410,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex','Content-Type':'text/plain; charset=utf-8'}});
  if(!/^\/(administration|api\/admin)(\/|\.html$|$)/i.test(path))return next();
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
  if(!configured(env)){
