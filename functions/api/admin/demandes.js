@@ -10,7 +10,11 @@ export async function onRequest({request,env,data}){
  if(request.headers.get('Origin')!==new URL(request.url).origin)return json({error:'Origine interdite'},403);
  if(request.method==='POST'){
  await env.DB.prepare("INSERT OR IGNORE INTO demandes (id,offre,prenom,email,destination,reponses,montant_centimes) VALUES (?,?,?,?,?,?,?)").bind('test-tallinn','adaptation','Camille Test','camille@example.invalid','Tallinn',JSON.stringify({test:true,duree:3,voyageurs:2}),4900).run();
- }else await env.DB.prepare("DELETE FROM demandes WHERE id=?").bind('test-tallinn').run();
+ }else {
+ const id=new URL(request.url).searchParams.get('id')||'test-tallinn';
+ if(!/^(?:test-tallinn|(?:interet|test-questionnaire)-[0-9a-f-]{36})$/.test(id))return json({error:'Identifiant invalide'},400);
+ await env.DB.prepare("DELETE FROM demandes WHERE id=?").bind(id).run();
+ }
  return json({ok:true});
  }
  if(request.method==='PATCH'){
