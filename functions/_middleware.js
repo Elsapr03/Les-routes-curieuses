@@ -5,7 +5,7 @@ async function sign(value,secret){const key=await crypto.subtle.importKey('raw',
 function configured(env){return typeof env.ADMIN_PASSWORD==='string'&&env.ADMIN_PASSWORD.length>=24&&typeof env.ADMIN_SESSION_SECRET==='string'&&env.ADMIN_SESSION_SECRET.length>=32&&env.ADMIN_PASSWORD!==env.ADMIN_SESSION_SECRET;}
 export async function onRequest(ctx){
  const {request,env,next}=ctx;const url=new URL(request.url);const path=url.pathname;
- if(!/^\/(administration|api\/admin)(\/|$)/.test(path))return next();
+ if(!/^\/(administration|api\/admin)(\/|\.html$|$)/i.test(path))return next();
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
  if(!configured(env)){
  const reason=typeof env.ADMIN_PASSWORD!=='string'?'P01':env.ADMIN_PASSWORD.length<24?'P02':typeof env.ADMIN_SESSION_SECRET!=='string'?'S01':env.ADMIN_SESSION_SECRET.length<32?'S02':'S03';
@@ -18,6 +18,17 @@ export async function onRequest(ctx){
  if(path==='/administration/login'&&request.method==='POST'){
  if(request.headers.get('Origin')!==url.origin)return new Response('Origine interdite',{status:403,headers});
  if(Number(request.headers.get('Content-Length')||0)>4096)return new Response('Requête trop grande',{status:413,headers});
+ if(!env.DB)return new Response('Connexion temporairement indisponible',{status:503,headers});
+ const ip=request.headers.get('CF-Connecting-IP');
+ if(!ip)return new Response('Connexion temporairement indisponible',{status:503,headers});
+ const bucket=Math.floor(Date.now()/900000);
+ const key=await sign('login-rate|'+ip,env.ADMIN_SESSION_SECRET);
+ try{
+ await env.DB.prepare('CREATE TABLE IF NOT EXISTS admin_login_limits (id TEXT PRIMARY KEY, bucket INTEGER NOT NULL, attempts INTEGER NOT NULL)').run();
+ await env.DB.prepare('DELETE FROM admin_login_limits WHERE bucket < ?').bind(bucket-1).run();
+ const row=await env.DB.prepare('INSERT INTO admin_login_limits(id,bucket,attempts) VALUES(?,?,1) ON CONFLICT(id) DO UPDATE SET attempts=CASE WHEN bucket=excluded.bucket THEN attempts+1 ELSE 1 END,bucket=excluded.bucket RETURNING attempts').bind(key,bucket).first();
+ if(row.attempts>5)return new Response('Trop de tentatives. Réessaie dans quelques minutes.',{status:429,headers:{...headers,'Retry-After':String(Math.ceil(((bucket+1)*900000-Date.now())/1000))}});
+ }catch{return new Response('Connexion temporairement indisponible',{status:503,headers});}
  let password;try{password=(await request.formData()).get('password')}catch{return new Response('Requête invalide',{status:400,headers});}
  if(typeof password==='string'&&password.length<=512&&equal(await sign(password,env.ADMIN_SESSION_SECRET),await sign(env.ADMIN_PASSWORD,env.ADMIN_SESSION_SECRET))){
  const expiry=String(Date.now()+4*3600000);const token=expiry+'.'+await sign(expiry+'|'+url.host,env.ADMIN_SESSION_SECRET);
