@@ -4,11 +4,12 @@ description: >-
   S'endormir dans un train, découvrir les lacs des Alpes juliennes et flâner
   dans une capitale verdoyante : cinq jours pour explorer la Slovénie sans avion.
 duration: 5
+category: bas-carbone
 transport: Train de jour + train de nuit
 gallery:
   - /images/IMG_20260515_191630.jpg
   - /images/IMG_20260517_192154.jpg
-travelBudget: 505
+travelBudget: 486.4
 roadbookPrice: 59
 published: true
 ---
@@ -56,7 +57,7 @@ Termine ton aventure en train. Les correspondances et les réservations seront a
 
 ## Budget voyage indicatif
 
-Prévois 505 € par personne : transports aller-retour et locaux, hébergements, repas, activités et visites, ainsi qu'une marge de 50 € pour les imprévus. Cette estimation varie selon tes dates et tes choix de confort. La personnalisation du roadbook est facturée séparément.
+Prévois environ 486,40 € par personne : transports aller-retour et locaux, hébergements, repas, activités et visites, ainsi qu'une marge de 50 € pour les imprévus. Cette estimation varie selon tes dates et tes choix de confort. La personnalisation du roadbook est facturée séparément.
 
 ## Ton carnet de voyage personnalisé
 

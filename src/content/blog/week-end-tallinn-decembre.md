@@ -108,3 +108,6 @@ Ce week-end me rappelle qu'il n'est pas toujours nécessaire de suivre les chemi
 À bientôt, quelque part sur les routes !
 
 Elsa
+
+
+**Envie de découvrir Tallinn à ton rythme ?** [Consulte mon itinéraire de 4 jours et 3 nuits à Tallinn](/itineraires/tallinn/) pour voir le budget indicatif et le contenu du roadbook adapté.
