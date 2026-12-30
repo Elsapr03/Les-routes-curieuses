@@ -1,0 +1,24 @@
+---
+import {coverPhotos} from '../data/espace-voyage-cover';
+const {title='Mon escapade',dates='Du [date] au [date]',name='[Prénom du voyageur]',compact=false}=Astro.props;
+---
+<figure class:list={['travel-cover',{'cover-compact':compact}]} aria-label={'Couverture du carnet '+title}>
+<div class="travel-cover-grid">{coverPhotos.map((photo,i)=><img src={photo} alt="" class={'cover-photo photo-'+i} loading="lazy" decoding="async"/>)}</div>
+<div class="travel-cover-card"><span class="cover-brand">LES ROUTES CURIEUSES</span><strong class="cover-title" data-cover-title>{title}</strong><span class="cover-dates" data-cover-dates>{dates}</span><span class="cover-rule"></span><span class="cover-name" data-cover-name>{name}</span></div>
+<figcaption><span></span> Par Les Routes Curieuses <span></span></figcaption>
+</figure>
+<style>
+.travel-cover{container-type:inline-size;position:relative;background:#fffdf9;padding:5.5% 5.5% 0;margin:0;width:100%;max-width:490px;color:#082e3d;box-shadow:0 10px 24px #082e3d20}
+.travel-cover-grid{aspect-ratio:4/4.55;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1.2fr .83fr 1fr;gap:3px;overflow:hidden}
+.travel-cover-grid img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.photo-0,.photo-1{grid-column:span 3}.photo-2,.photo-3,.photo-4{grid-column:span 2}.photo-5{grid-column:span 2}.photo-6{grid-column:span 4}
+.travel-cover-card{position:absolute;top:7%;left:18%;right:18%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:5% 3% 6%;background:#fffdf9;color:#082e3d;gap:3cqw}
+.cover-brand{font:600 clamp(6px,2.7cqw,14px)/1.3 Raleway,Arial,sans-serif;letter-spacing:.11em}
+.cover-title{font:500 clamp(17px,8.5cqw,43px)/1.05 "Playfair Display",Georgia,serif;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere}
+.cover-dates,.cover-name{font:600 clamp(7px,3cqw,14px)/1.4 Raleway,Arial,sans-serif}
+.cover-name{font-weight:400}.cover-rule{height:1px;background:#082e3d;width:46%}
+.travel-cover figcaption{font-size:clamp(7px,2.5cqw,13px);padding:3% 0 4%;display:flex;align-items:center;gap:3%;justify-content:center;line-height:1.25;color:#082e3d;white-space:nowrap}
+.travel-cover figcaption span{flex:1;height:1px;background:#082e3d}
+.cover-compact{max-width:none;box-shadow:none;padding:4% 4% 0}
+.cover-compact .travel-cover-grid{gap:1px}.cover-compact .travel-cover-card{top:5%;gap:2cqw;padding:4% 2%}.cover-compact .cover-title{font-size:clamp(9px,8cqw,29px)}.cover-compact .cover-brand,.cover-compact .cover-dates,.cover-compact .cover-name,.cover-compact figcaption{font-size:clamp(4px,2.7cqw,9px)}
+</style>
