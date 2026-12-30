@@ -1,11 +1,11 @@
 ---
 import {coverPhotos} from '../data/espace-voyage-cover';
-const {title='Mon escapade',dates='Du [date] au [date]',name='[Prénom du voyageur]',compact=false}=Astro.props;
+const {title='Mon escapade',dates='Du [date] au [date]',name='[Prénom du voyageur]',compact=false,photosOnly=false}=Astro.props;
 ---
-<figure class:list={['travel-cover',{'cover-compact':compact}]} aria-label={'Couverture du carnet '+title}>
+<figure class:list={['travel-cover',{'cover-compact':compact,'photos-only':photosOnly}]} aria-label={'Couverture du carnet '+title}>
 <div class="travel-cover-grid">{coverPhotos.map((photo,i)=><img src={photo} alt="" class={'cover-photo photo-'+i} loading="lazy" decoding="async"/>)}</div>
-<div class="travel-cover-card"><span class="cover-brand">LES ROUTES CURIEUSES</span><strong class="cover-title" data-cover-title>{title}</strong><span class="cover-dates" data-cover-dates>{dates}</span><span class="cover-rule"></span><span class="cover-name" data-cover-name>{name}</span></div>
-<figcaption><span></span> Par Les Routes Curieuses <span></span></figcaption>
+{!photosOnly&&<><div class="travel-cover-card"><span class="cover-brand">LES ROUTES CURIEUSES</span><strong class="cover-title" data-cover-title>{title}</strong><span class="cover-dates" data-cover-dates>{dates}</span><span class="cover-rule"></span><span class="cover-name" data-cover-name>{name}</span></div>
+<figcaption><span></span> Par Les Routes Curieuses <span></span></figcaption></>}
 </figure>
 <style>
 .travel-cover{container-type:inline-size;position:relative;background:#fffdf9;padding:5.5% 5.5% 0;margin:0;width:100%;max-width:490px;color:#082e3d;box-shadow:0 10px 24px #082e3d20}
@@ -21,4 +21,4 @@ const {title='Mon escapade',dates='Du [date] au [date]',name='[Prénom du voyage
 .travel-cover figcaption span{flex:1;height:1px;background:#082e3d}
 .cover-compact{max-width:none;box-shadow:none;padding:4% 4% 0}
 .cover-compact .travel-cover-grid{gap:1px}.cover-compact .travel-cover-card{top:5%;gap:2cqw;padding:4% 2%}.cover-compact .cover-title{font-size:clamp(9px,8cqw,29px)}.cover-compact .cover-brand,.cover-compact .cover-dates,.cover-compact .cover-name,.cover-compact figcaption{font-size:clamp(4px,2.7cqw,9px)}
-</style>
+.photos-only{padding:0;background:#fffdf9;box-shadow:none}.photos-only .travel-cover-grid{gap:4px}.photos-only.cover-compact .travel-cover-grid{gap:1px}</style>
