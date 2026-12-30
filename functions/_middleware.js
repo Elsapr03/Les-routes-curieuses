@@ -5,6 +5,11 @@ async function sign(value,secret){const key=await crypto.subtle.importKey('raw',
 function configured(env){return typeof env.ADMIN_PASSWORD==='string'&&env.ADMIN_PASSWORD.length>=24&&typeof env.ADMIN_SESSION_SECRET==='string'&&env.ADMIN_SESSION_SECRET.length>=32&&env.ADMIN_PASSWORD!==env.ADMIN_SESSION_SECRET;}
 export async function onRequest(ctx){
  const {request,env,next}=ctx;const url=new URL(request.url);const path=url.pathname;
+ // Public visual preview only: no API, admin, production route, or form submission is opened.
+ if(url.hostname==='test-avis-voyageurs.les-routes-curieuses.pages.dev'&&['GET','HEAD'].includes(request.method)&&/^\/avis\/?$/.test(path)){
+ const response=await next();const result=new Response(response.body,response);
+ result.headers.set('X-Robots-Tag','noindex, nofollow');result.headers.set('Cache-Control','no-store');return result;
+ }
  // Fail closed on production and unrecognized deployment hosts until explicitly opened.
  const previewHost=url.hostname==='test-bas-carbone.les-routes-curieuses.pages.dev';
  if(!previewHost&&env.SITE_PUBLIC!=='1'){
