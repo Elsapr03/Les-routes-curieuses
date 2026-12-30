@@ -31,22 +31,65 @@ header{border-bottom:1px solid var(--sand)}.nav{min-height:84px;display:flex;jus
 </head>
 <body>
 <SiteHeader current="blog" />
-<main class:list={[{'tallinn-story':article.id==='week-end-tallinn-decembre'}]}>
+<main class="magazine-article">
 <div class="article-head"><a class="back" href="/blog/">← Tous les récits de voyage</a><p class="eyebrow">{article.data.category || 'Carnet de voyage'}</p><h1>{article.data.title}</h1><p class="description">{article.data.description}</p><p class="date">{dateFr}</p></div>
-{article.id==='week-end-tallinn-decembre'?<figure class="tallinn-cover" hidden={!article.data.cover}>{article.data.cover&&<img src={article.data.cover} alt="Tallinn en décembre"/>}</figure>:article.data.cover && <img class="cover" src={article.data.cover} alt={`Illustration du récit : ${article.data.title}`} />}
+<figure class="article-cover" id="article-cover" hidden={!article.data.cover}>{article.data.cover&&<img src={article.data.cover} alt={`Illustration du récit : ${article.data.title}`} fetchpriority="high"/>}</figure>
 <article class="story"><Content /></article>
 <div class="end"><a href="/blog/">← Retour au carnet de voyage</a></div>
 </main>
 <footer><div class="wrap footer-links"><a href="/">Accueil</a><a href="/blog/">Le carnet</a><a href="/mentions-legales/">Mentions légales</a></div></footer>
 <script is:inline>
-(async()=>{function framePhoto(img,v){if(!v)return;const x=v.x+'%',y=v.y+'%';const wrap=document.createElement('div');wrap.style.cssText='overflow:hidden;position:relative;width:100%;background:#FAF6EF';const h=img.getBoundingClientRect().height;if(h>0)wrap.style.height=h+'px';else wrap.style.aspectRatio='4/3';img.before(wrap);wrap.append(img);Object.assign(img.style,{width:'100%',height:'100%',maxHeight:'none',objectFit:v.fit,objectPosition:x+' '+y,transformOrigin:x+' '+y,transform:'scale('+v.zoom+')',margin:'0'});}try{const target=location.pathname.replace(/^\//,'').replace(/\/$/,'');const r=await fetch('/api/photo-links?target='+encodeURIComponent(target));if(!r.ok)return;const d=await r.json();const valid=id=>typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id);const title=document.querySelector('h1').textContent;function photo(id){const img=document.createElement('img');img.src='/photos/'+id;img.alt=title;img.decoding='async';return img}if(valid(d.cover)){const img=photo(d.cover);img.className='cover personal-blog-cover';const frame=document.querySelector('.tallinn-cover');if(frame){img.className='';frame.replaceChildren(img);frame.hidden=false}else{const old=document.querySelector('main > .cover');if(old)old.replaceWith(img);else document.querySelector('.article-head').after(img)}framePhoto(img,d.framing)}const story=document.querySelector('.story');const ids=Array.isArray(d.gallery)?[...new Set(d.gallery.filter(valid))].filter(id=>id!==d.cover):[];const headings=[...story.querySelectorAll('h2,h3')];const anchors=headings.length?headings:[...story.querySelectorAll('p')];if(!anchors.length)return;const auto=ids.filter(id=>!Number.isInteger(d.positions?.[id])||!anchors[d.positions[id]]);const buckets=new Map();for(const id of ids){const explicit=d.positions?.[id];const i=Number.isInteger(explicit)&&anchors[explicit]?explicit:Math.min(anchors.length-1,Math.floor((auto.indexOf(id)+.5)*anchors.length/Math.max(1,auto.length)));if(!buckets.has(i))buckets.set(i,[]);buckets.get(i).push(id)}for(const [i,batch] of buckets){const block=document.createElement('div');block.className='blog-photo-pair';for(const id of batch){const img=photo(id);img.loading='lazy';block.append(img)}let end=anchors[i];while(end.nextElementSibling&&!/^H[1-3]$/.test(end.nextElementSibling.tagName)&&!end.nextElementSibling.classList.contains('blog-photo-pair'))end=end.nextElementSibling;end.after(block)}}catch{}})();
-</script><style is:global>.personal-blog-cover{width:auto;max-width:min(100% - 48px,1100px);height:auto;max-height:620px;object-fit:contain}.blog-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin:32px 0}.story .blog-photo-pair img{width:100%;height:auto;margin:0;border-radius:8px}.story .blog-photo-pair img:last-child:nth-child(odd){grid-column:1/-1;width:auto;max-width:100%;max-height:620px;margin:auto}@media(max-width:500px){.blog-photo-pair{gap:8px}}</style><style is:global>
-.tallinn-story .article-head{padding-bottom:30px}
-.tallinn-story .tallinn-cover{display:block;width:min(960px,calc(100% - 48px));margin:0 auto 48px;text-align:center;float:none}
-.tallinn-story .tallinn-cover[hidden]{display:none}
-.tallinn-story .tallinn-cover img{display:block;width:auto;height:auto;max-width:100%;max-height:680px;object-fit:contain;margin:0 auto;border-radius:6px;float:none}
-.tallinn-story .blog-photo-pair{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin:28px 0 38px}
-.tallinn-story .story .blog-photo-pair img{width:auto;height:auto;max-width:calc(50% - 8px);max-height:430px;object-fit:contain;margin:0}
-.tallinn-story .story .blog-photo-pair img:only-child,.tallinn-story .story .blog-photo-pair img:last-child:nth-child(odd){max-width:100%;max-height:560px}
-@media(max-width:600px){.tallinn-story .tallinn-cover{margin-bottom:30px}.tallinn-story .tallinn-cover img{max-height:480px}.tallinn-story .story .blog-photo-pair img{max-width:100%}}
+(async()=>{
+const story=document.querySelector('.story'), cover=document.getElementById('article-cover');
+const valid=id=>typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id);
+const title=document.querySelector('h1').textContent;
+function photo(id){const img=document.createElement('img');img.src='/photos/'+id;img.alt=title;img.decoding='async';return img}
+function loaded(img,fn){if(img.complete&&img.naturalWidth)fn();else img.addEventListener('load',fn,{once:true})}
+function ratio(img){return img.naturalWidth&&img.naturalHeight?img.naturalWidth/img.naturalHeight:4/3}
+function coverLayout(img,v){loaded(img,()=>{if(!cover.contains(img))return;const framed=v&&Number.isFinite(v.zoom)&&v.zoom>0&&Number.isFinite(v.x)&&Number.isFinite(v.y);const r=framed?4/3:ratio(img);cover.style.setProperty('--cover-ratio',r);cover.style.maxWidth=Math.min(1100,620*r)+'px';cover.classList.toggle('framed-cover',!!framed);if(framed){const x=Math.max(0,Math.min(100,v.x))+'%',y=Math.max(0,Math.min(100,v.y))+'%';Object.assign(img.style,{objectFit:v.fit==='cover'?'cover':'contain',objectPosition:x+' '+y,transformOrigin:x+' '+y,transform:'scale('+v.zoom+')'});}})}
+const original=cover.querySelector('img');if(original)coverLayout(original,null);
+try{
+const target=location.pathname.replace(/^\//,'').replace(/\/$/,'');
+const response=await fetch('/api/photo-links?target='+encodeURIComponent(target));
+if(!response.ok)return;
+const d=await response.json();
+if(valid(d.cover)){const img=photo(d.cover);img.fetchPriority='high';cover.replaceChildren(img);cover.hidden=false;coverLayout(img,d.framing)}
+const ids=Array.isArray(d.gallery)?[...new Set(d.gallery.filter(valid))].filter(id=>id!==d.cover):[];
+const headings=[...story.querySelectorAll('h2,h3')],anchors=headings.length?headings:[...story.querySelectorAll('p')];
+if(!anchors.length)return;
+const auto=ids.filter(id=>!Number.isInteger(d.positions?.[id])||!anchors[d.positions[id]]);
+const buckets=new Map();
+for(const id of ids){const explicit=d.positions?.[id];const i=Number.isInteger(explicit)&&anchors[explicit]?explicit:Math.min(anchors.length-1,Math.floor((auto.indexOf(id)+.5)*anchors.length/Math.max(1,auto.length)));if(!buckets.has(i))buckets.set(i,[]);buckets.get(i).push(id)}
+for(const [i,batch] of buckets){
+ const block=document.createElement('div');block.className='magazine-gallery';
+ for(let j=0;j<batch.length;j+=2){
+  const row=document.createElement('div');row.className='magazine-row';const images=batch.slice(j,j+2).map(id=>{const img=photo(id);img.loading='lazy';row.append(img);return img});
+  if(images.length===1)row.classList.add('single-photo');
+  function layout(){const ratios=images.map(ratio);row.style.setProperty('--photo-columns',ratios.map(r=>r+'fr').join(' '));const height=images.length===1?560:445;row.style.maxWidth=(Math.min(960,height*ratios.reduce((a,b)=>a+b,0)+(images.length-1)*16))+'px'}
+  layout();images.forEach(img=>loaded(img,layout));block.append(row);
+ }
+ let end=anchors[i];while(end.nextElementSibling&&!/^H[1-3]$/.test(end.nextElementSibling.tagName)&&!end.nextElementSibling.classList.contains('magazine-gallery'))end=end.nextElementSibling;end.after(block);
+}
+}catch{}
+})();
+</script><style is:global>
+.magazine-article .article-head{max-width:1000px;text-align:left;padding:62px 24px 38px}
+.magazine-article .article-head .eyebrow{margin-top:24px}
+.magazine-article .article-head h1{max-width:900px;font-weight:500;letter-spacing:-.035em;font-size:clamp(2.5rem,5.3vw,4.7rem);margin-bottom:20px}
+.magazine-article .article-head .description{max-width:700px;margin:0;font-size:1.08rem;line-height:1.7}
+.magazine-article .article-head .date{margin-top:17px}
+.article-cover{width:min(1100px,calc(100% - 48px));max-width:1100px;margin:0 auto 60px;overflow:hidden;border-radius:4px}
+.article-cover[hidden]{display:none}
+.article-cover img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+.article-cover.framed-cover{aspect-ratio:var(--cover-ratio,1.5)}
+.article-cover.framed-cover img{height:100%;max-height:none}
+.magazine-article .story .magazine-gallery{position:relative;left:50%;transform:translateX(-50%);width:min(960px,calc(100vw - 48px));display:flex;flex-direction:column;align-items:center;gap:16px;margin:40px 0 48px}
+.magazine-article .story .magazine-row{display:grid;grid-template-columns:var(--photo-columns,1fr 1fr);align-items:center;gap:16px;width:100%;max-width:960px}
+.magazine-article .story .magazine-row.single-photo{grid-template-columns:1fr}
+.magazine-article .story .magazine-row img{display:block;width:100%;height:auto;margin:0;border-radius:3px;box-shadow:0 6px 24px #082e3d0a}
+.magazine-article .story h2{color:#082e3d;padding-top:5px}
+.magazine-article .story h3{margin-top:1.65em;font-weight:600}
+.magazine-article .story blockquote{background:#e7decf4d;padding:18px 22px 18px 26px}
+@media(max-width:680px){.magazine-article .article-head{padding:40px 24px 28px}.article-cover{margin-bottom:38px}.magazine-article .story .magazine-gallery{width:calc(100vw - 40px);margin:28px 0 34px;gap:12px}.magazine-article .story .magazine-row{gap:12px}}
+@media(max-width:480px){.magazine-article .story .magazine-row{grid-template-columns:1fr!important;max-width:100%!important}.magazine-article .story .magazine-row img{width:auto;max-width:100%;max-height:480px;justify-self:center;object-fit:contain}}
 </style></body></html>
