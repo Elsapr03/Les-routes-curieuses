@@ -12,7 +12,8 @@ export async function onRequest(ctx){
  }
  // Fail closed on production and unrecognized deployment hosts until explicitly opened.
  const previewHost=url.hostname==='test-bas-carbone.les-routes-curieuses.pages.dev';
- if(!previewHost&&env.SITE_PUBLIC!=='1'){
+ const roadbookTestHost=url.hostname==='test-espace-voyage.les-routes-curieuses.pages.dev';
+ if(roadbookTestHost||(!previewHost&&env.SITE_PUBLIC!=='1')){
  const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'};
  const password=env.SITE_PREVIEW_PASSWORD;
  if(typeof password!=='string'||password.length<24||!configured(env)||password===env.ADMIN_PASSWORD)return new Response('Site en préparation.',{status:503,headers});
