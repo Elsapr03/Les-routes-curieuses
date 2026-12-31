@@ -10,8 +10,8 @@ const examples = [
   ...(istanbul?[{id:'paris-istanbul',title:'Paris–Istanbul',description:'Des trains de nuit, un plan B en bus et quatre jours à Istanbul.',budget:698,days:10,transport:'Train + bus · sans avion',cover:istanbul.data.cover,href:'/blog/'+istanbul.id+'/',label:'Budget vécu'}]:[]),
   {id:'vietnam-guide',title:'Vietnam, du Nord au Centre',description:'Hanoï, Ha Giang, Cat Ba, Ninh Binh et la côte centrale : mon voyage de 16 jours.',budget:1246,days:16,transport:'Avion + train + bus',cover:'/images/IMG_20260923_181547.jpg',href:'#guide',label:'Budget vécu · dans le guide'}
 ].sort((a,b)=>a.budget-b.budget);
-const pdfView='/guides/voyager-autrement-edition-enrichie.pdf';
-const pdfDownload='/guides/voyager-autrement-edition-enrichie.pdf';
+const pdfView='/guides/voyager-autrement-edition-finale.pdf';
+const pdfDownload='/guides/voyager-autrement-edition-finale.pdf';
 const money = (v:number)=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:Number.isInteger(v)?0:2});
 const checks = [
  ['Documents et formalités','Vérifier la validité de ma pièce d’identité ou de mon passeport et les formalités officielles de la destination.'],
@@ -65,8 +65,8 @@ const checks = [
   </section>
   <nav class="guide-jump" aria-label="Dans le guide"><a href="#guide">Le guide PDF</a><a href="#budget">Mon budget</a><a href="#idees">Où partir ?</a><a href="#checklist">Ma checklist</a></nav>
   <section id="guide" class="guide-section guide-wrap guide-intro">
-    <figure class="guide-book"><img src="/guides/voyager-autrement-couverture.jpg" alt="Couverture de Voyager autrement" loading="lazy" width="703" height="994"/></figure>
-    <div><p class="guide-eyebrow">Deux aventures vécues</p><h2>De Paris à Istanbul, puis du Nord au Centre du Vietnam.</h2><p>Je suis Elsa, voyageuse curieuse et travel planner. Dans ce guide, je partage mes itinéraires, mes imprévus, mes astuces pour voyager seule et mes dépenses réelles. Garde-le à portée de main pour préparer ta prochaine aventure.</p><div class="guide-stat-row"><div class="guide-stat"><strong>698 €</strong><span>Paris–Istanbul · 10 jours · sans avion</span></div><div class="guide-stat"><strong>1 246 €</strong><span>Vietnam · 16 jours · vol compris</span></div></div><div class="guide-actions"><a class="guide-button" href={pdfDownload} download="Voyager-autrement.pdf">Télécharger le PDF gratuit</a><a class="guide-button secondary" href={pdfView} target="_blank" rel="noopener noreferrer">Feuilleter le guide</a></div><p class="guide-muted">Édition enrichie · 22 pages · Sans inscription. Budgets de voyages vécus, pas des tarifs garantis.</p></div>
+    <figure class="guide-book"><img src="/guides/voyager-autrement-couverture-finale.jpg" alt="Couverture de Voyager autrement" loading="lazy" width="566" height="800"/></figure>
+    <div><p class="guide-eyebrow">Deux aventures vécues</p><h2>De Paris à Istanbul, puis du Nord au Centre du Vietnam.</h2><p>Je suis Elsa, voyageuse curieuse et travel planner. Dans ce guide, je partage mes itinéraires, mes imprévus, mes astuces pour voyager seule et mes dépenses réelles. Garde-le à portée de main pour préparer ta prochaine aventure.</p><div class="guide-stat-row"><div class="guide-stat"><strong>698 €</strong><span>Paris–Istanbul · 10 jours · sans avion</span></div><div class="guide-stat"><strong>1 246 €</strong><span>Vietnam · 16 jours · vol compris</span></div></div><div class="guide-actions"><a class="guide-button" href={pdfDownload} download="Voyager-autrement.pdf">Télécharger le PDF gratuit</a><a class="guide-button secondary" href={pdfView} target="_blank" rel="noopener noreferrer">Feuilleter le guide</a></div><p class="guide-muted">Édition illustrée · 23 pages · Sans inscription. Budgets de voyages vécus, pas des tarifs garantis.</p></div>
   </section>
   <section id="budget" class="guide-section guide-budget-band"><div class="guide-wrap"><p class="guide-eyebrow">Préparer son départ</p><h2>Combien pourrait coûter ton voyage ?</h2><p>Modifie les montants selon les prix que tu trouves, le nombre de voyageurs et ton confort. Le calcul se fait directement sur ton appareil.</p>
     <div class="guide-budget-layout">
