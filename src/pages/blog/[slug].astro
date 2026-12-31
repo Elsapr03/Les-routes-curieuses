@@ -60,18 +60,82 @@ if(valid(d.cover)){const img=photo(d.cover);img.fetchPriority='high';cover.repla
 const ids=Array.isArray(d.gallery)?[...new Set(d.gallery.filter(valid))].filter(id=>id!==d.cover):[];
 const headings=[...story.querySelectorAll('h2,h3')],anchors=headings.length?headings:[...story.querySelectorAll('p')];
 if(!anchors.length)return;
-const auto=ids.filter(id=>!Number.isInteger(d.positions?.[id])||!anchors[d.positions[id]]);
+const unplaced=ids.filter(id=>!Number.isInteger(d.positions?.[id])||!anchors[d.positions[id]]);
 const buckets=new Map();
-for(const id of ids){const explicit=d.positions?.[id];const i=Number.isInteger(explicit)&&anchors[explicit]?explicit:Math.min(anchors.length-1,Math.floor((auto.indexOf(id)+.5)*anchors.length/Math.max(1,auto.length)));if(!buckets.has(i))buckets.set(i,[]);buckets.get(i).push(id)}
-for(const [i,batch] of buckets){
- const block=document.createElement('div');block.className='magazine-gallery';
- for(let j=0;j<batch.length;){
-  const row=document.createElement('div');row.className='magazine-row';const size=j===0&&batch.length%2===1?1:2;const images=batch.slice(j,j+size).map(id=>{const img=photo(id);img.loading='lazy';row.append(img);return img});
-  if(images.length===1)row.classList.add('single-photo');
-  function layout(){const ratios=images.map(ratio);row.style.setProperty('--photo-columns',ratios.map(r=>r+'fr').join(' '));const height=images.length===1?560:445;row.style.maxWidth=(Math.min(960,height*ratios.reduce((a,b)=>a+b,0)+(images.length-1)*16))+'px'}
-  layout();images.forEach(img=>loaded(img,layout));block.append(row);j+=size;
+for(const id of ids){
+ const explicit=d.positions?.[id];
+ const i=Number.isInteger(explicit)&&anchors[explicit]?explicit:Math.min(anchors.length-1,Math.floor((unplaced.indexOf(id)+.5)*anchors.length/Math.max(1,unplaced.length)));
+ if(!buckets.has(i))buckets.set(i,[]);
+ buckets.get(i).push(id);
+}
+const layoutFor=id=>['left','right','full','duo'].includes(d.layouts?.[id])?d.layouts[id]:'auto';
+const isHeading=node=>node&&/^H[1-6]$/.test(node.tagName);
+const isText=node=>node?.tagName==='P'&&node.textContent.trim().length>0&&!node.querySelector('img,figure,video,iframe');
+let sideCount=0,autoCount=0;
+function makeSide(id,side,paragraphs){
+ const spread=document.createElement('div');spread.className='editorial-spread photo-'+side;
+ const figure=document.createElement('figure');figure.className='editorial-side-photo';
+ const img=photo(id);img.loading='lazy';figure.append(img);
+ const copy=document.createElement('div');copy.className='editorial-copy';
+ paragraphs[0].before(spread);
+ spread.append(figure,copy);
+ for(const p of paragraphs)copy.append(p);
+ return spread;
+}
+function makeWide(batch){
+ const block=document.createElement('div');block.className='magazine-gallery editorial-wide';
+ const row=document.createElement('div');row.className='magazine-row'+(batch.length===1?' single-photo':' duo-photo');
+ const images=batch.map(id=>{const img=photo(id);img.loading='lazy';row.append(img);return img});
+ function layout(){
+  const ratios=images.map(ratio);
+  row.style.setProperty('--photo-columns',ratios.map(r=>Math.max(.35,Math.min(3,r))+'fr').join(' '));
+  const height=images.length===1?620:450;
+  row.style.maxWidth=Math.min(960,height*ratios.reduce((a,b)=>a+b,0)+(images.length-1)*16)+'px';
  }
- let end=anchors[i];if(/^H[23]$/.test(end.tagName)){let paragraphs=0;while(end.nextElementSibling&&!/^H[1-3]$/.test(end.nextElementSibling.tagName)&&!end.nextElementSibling.classList.contains('magazine-gallery')){end=end.nextElementSibling;if(end.tagName==='P'&&++paragraphs>=2)break;}}end.after(block);
+ layout();images.forEach(img=>loaded(img,layout));block.append(row);return block;
+}
+for(const [i,batch] of [...buckets.entries()].sort((a,b)=>a[0]-b[0])){
+ const anchor=anchors[i];
+ // Never take text from another heading or, for unheaded articles, another paragraph.
+ const boundary=headings.length?null:anchors[i+1];
+ let cursor=anchor,inserted=false;
+ const within=node=>!!node&&node!==boundary&&!isHeading(node);
+ function textForSide(){
+  if(!headings.length&&!inserted&&isText(anchor))return [anchor];
+  let p=cursor.nextElementSibling;
+  while(within(p)&&!isText(p)){if(p.classList.contains('editorial-spread')||p.classList.contains('magazine-gallery'))return [];p=p.nextElementSibling}
+  if(!within(p)||!isText(p))return [];
+  const paragraphs=[p];let length=p.textContent.trim().length;
+  while(paragraphs.length<3&&length<460&&within(p.nextElementSibling)&&isText(p.nextElementSibling)){
+   p=p.nextElementSibling;paragraphs.push(p);length+=p.textContent.trim().length;
+  }
+  return paragraphs;
+ }
+ function addWide(batch){
+  if(!inserted&&isHeading(anchor)){
+   let count=0,next=cursor.nextElementSibling;
+   while(within(next)&&!next.classList.contains('magazine-gallery')&&!next.classList.contains('editorial-spread')){
+    cursor=next;if(isText(next)&&++count>=2)break;next=cursor.nextElementSibling;
+   }
+  }
+  const block=makeWide(batch);cursor.after(block);cursor=block;inserted=true;
+ }
+ const queue=[...batch];
+ while(queue.length){
+  const id=queue.shift(),mode=layoutFor(id);
+  if(mode==='duo'){
+   const mate=queue.findIndex(id=>layoutFor(id)==='duo');
+   addWide(mate>=0?[id,queue.splice(mate,1)[0]]:[id]);continue;
+  }
+  const paragraphs=mode==='full'?[]:textForSide();
+  const automaticSide=mode==='auto'&&autoCount++%3!==2;
+  if(paragraphs.length&&(mode==='left'||mode==='right'||automaticSide)){
+   const side=mode==='left'||mode==='right'?mode:(sideCount++%2===0?'left':'right');
+   cursor=makeSide(id,side,paragraphs);inserted=true;continue;
+  }
+  if(mode==='auto'&&!paragraphs.length&&queue.length&&layoutFor(queue[0])==='auto')addWide([id,queue.shift()]);
+  else addWide([id]);
+ }
 }
 }catch{}
 })();
@@ -116,4 +180,22 @@ for(const [i,batch] of buckets){
 @media(max-width:999px){.article-toc{max-width:710px;width:100%;margin:auto}.article-toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.reading-layout{gap:38px}}
 @media(max-width:700px){.article-hero,.article-hero.has-cover{grid-template-columns:1fr;width:calc(100% - 30px);margin:15px auto 36px;padding:25px;gap:24px}.article-hero.has-cover .article-head h1,.magazine-article .article-head h1{font-size:clamp(2.2rem,7.8vw,3.25rem)}.article-cover{border-radius:95px 95px 3px 3px}.article-cover img{max-height:500px}.reading-layout{width:calc(100% - 36px);gap:30px}.magazine-article .story>h2{margin-top:38px;padding-top:18px}.magazine-article .story{font-size:1rem}.magazine-article .story .magazine-gallery{margin:26px 0 34px;gap:10px}.magazine-article .story .magazine-row{gap:16px}}
 @media(max-width:480px){.article-toc ol{grid-template-columns:1fr}.article-toc li{padding:7px 0}.magazine-article .story .magazine-row{grid-template-columns:1fr!important;max-width:100%!important}.magazine-article .story .magazine-row img{width:auto;max-width:100%;max-height:480px;justify-self:center;object-fit:contain}}
+
+/* Editorial spreads share the same reading column as the article; photos never crop the user's original. */
+.magazine-article .story .editorial-spread{width:100%;max-width:870px;margin:25px auto 35px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-areas:"photo copy";gap:clamp(18px,3vw,34px);align-items:start}
+.magazine-article .story .editorial-spread.photo-right{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"copy photo"}
+.magazine-article .story .editorial-spread .editorial-side-photo{grid-area:photo;min-width:0;width:100%;margin:0;align-self:start}
+.magazine-article .story .editorial-spread .editorial-side-photo img{width:100%;height:auto;max-height:560px;object-fit:contain;display:block;margin:0 auto;border-radius:3px;box-shadow:0 6px 21px #082e3d12}
+.magazine-article .story .editorial-spread .editorial-copy{grid-area:copy;min-width:0}
+.magazine-article .story .editorial-copy p{margin:0 0 1.25em;overflow-wrap:anywhere}
+.magazine-article .story .editorial-copy p:last-child{margin-bottom:0}
+.magazine-article .story .editorial-wide{margin:26px auto 38px}
+.magazine-article .story .editorial-wide .magazine-row img{object-fit:contain;max-height:620px}
+.magazine-article .story .editorial-wide .duo-photo img{max-height:450px}
+@media(max-width:720px){
+ .magazine-article .story .editorial-spread,.magazine-article .story .editorial-spread.photo-right{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";max-width:710px;gap:18px;margin:24px auto 30px}
+ .magazine-article .story .editorial-spread .editorial-side-photo img{width:auto;max-width:100%;max-height:500px}
+ .magazine-article .story .editorial-copy p{margin-bottom:1.55em}
+}
+@media(max-width:480px){.magazine-article .story .editorial-wide .magazine-row img{max-height:480px}}
 </style></body></html>

@@ -67,11 +67,13 @@ $('requests-refresh').addEventListener('click',load);load();
 <script is:inline>
 (()=>{
  const $=id=>document.getElementById(id);
- let photos=[],links=[],cover='',gallery=new Set(),positions={},framing=null;
+ let photos=[],links=[],cover='',gallery=new Set(),positions={},layouts={},framing=null;
  let currentTarget='',dirty=false,loaded=false,saving=false,loadSeq=0,controls=[];
  const status=$('photo-status'),feedback=$('photo-save-status'),target=$('photo-target');
  const isPage=t=>t.startsWith('pages/');
  const isBlog=t=>t.startsWith('blog/');
+ const layoutOptions=[['auto','Automatique — style magazine'],['left','À gauche du texte'],['right','À droite du texte'],['full','En pleine largeur'],['duo','En duo avec une autre photo']];
+ const validLayout=v=>layoutOptions.some(([key])=>key===v);
  const strict=t=>['itineraires/slovenie','itineraires/tallinn'].includes(t);
  const headings=t=>JSON.parse(target.dataset.sections||'{}')[t]||[];
  const validDay=(t,i)=>Number.isInteger(i)&&/^jour\s*\d/i.test((headings(t)[i]||'').trim());
@@ -89,7 +91,7 @@ $('requests-refresh').addEventListener('click',load);load();
   const blocked=!currentTarget||!loaded||saving;
   for(const c of controls){
    const role=roleOf(c.id);c.mode.value=role;c.mode.disabled=blocked;c.card.dataset.role=role;
-   if(c.place){c.placeLabel.hidden=role!=='inside';c.place.disabled=blocked||role!=='inside';c.place.value=positions[c.id]===undefined?'':String(positions[c.id]);}
+   if(c.place){c.placeLabel.hidden=role!=='inside';c.place.disabled=blocked||role!=='inside';c.place.value=positions[c.id]===undefined?'':String(positions[c.id]);}if(c.layout){c.layoutLabel.hidden=role!=='inside';c.layout.disabled=blocked||role!=='inside';c.layout.value=validLayout(layouts[c.id])?layouts[c.id]:'auto';}
   }
   $('photo-save').disabled=blocked||!dirty;
   target.disabled=saving;
@@ -105,13 +107,13 @@ $('requests-refresh').addEventListener('click',load);load();
   const before=roleOf(id);if(role===before)return;
   if(role==='cover'){
    if(cover!==id){cover=id;framing=null}
-   gallery.delete(id);delete positions[id];
+   gallery.delete(id);delete positions[id];delete layouts[id];
   }else if(role==='inside'&&!isPage(currentTarget)){
    if(cover===id){cover='';framing=null}
    gallery.add(id);
   }else{
    if(cover===id){cover='';framing=null}
-   gallery.delete(id);delete positions[id];
+   gallery.delete(id);delete positions[id];delete layouts[id];
   }
   crop();changed();
  }
@@ -136,6 +138,12 @@ $('requests-refresh').addEventListener('click',load);load();
     headings(currentTarget).forEach((h,i)=>{if(!strict(currentTarget)||validDay(currentTarget,i))place.add(new Option('Après : '+h,String(i)))});
     place.onchange=()=>{if(roleOf(p.id)!=='inside')return;if(place.value==='')delete positions[p.id];else positions[p.id]=Number(place.value);changed()};
     placeLabel.append(place);card.append(placeLabel);item.place=place;item.placeLabel=placeLabel;
+    if(isBlog(currentTarget)){
+     const layoutLabel=document.createElement('label');layoutLabel.textContent='Disposition de la photo';
+     const layout=document.createElement('select');for(const [key,name] of layoutOptions)layout.add(new Option(name,key));
+     layout.onchange=()=>{if(roleOf(p.id)!=='inside')return;if(layout.value==='auto')delete layouts[p.id];else if(validLayout(layout.value))layouts[p.id]=layout.value;changed()};
+     layoutLabel.append(layout);card.append(layoutLabel);item.layout=layout;item.layoutLabel=layoutLabel;
+    }
    }
    const b=document.createElement('button');b.type='button';b.className='secondary photo-copy';b.textContent='Copier le lien';
    b.onclick=async()=>{try{await navigator.clipboard.writeText(img.src);b.textContent='Lien copié'}catch{status.textContent=img.src}};
@@ -146,10 +154,10 @@ $('requests-refresh').addEventListener('click',load);load();
  function selectTarget(t){
   currentTarget=t;
   const l=links.find(x=>x.target===t);cover=l?.cover||'';framing=l?.framing||null;
-  gallery=new Set((l?.gallery||[]).filter(id=>id!==cover));positions={...(l?.positions||{})};
-  if(cover)delete positions[cover];
+  gallery=new Set((l?.gallery||[]).filter(id=>id!==cover));positions={...(l?.positions||{})};layouts={...(l?.layouts||{})};
+  if(cover){delete positions[cover];delete layouts[cover]}
   dirty=false;feedback.textContent='';
-  $('photo-role-help').textContent=!t?'Choisis d’abord le contenu à modifier, puis décide où chaque photo doit apparaître dans la liste ci-dessous.':isPage(t)?'Choisis « Photo de couverture » pour remplacer l’image de présentation. Une seule photo de couverture est possible.':(isBlog(t)?'Choisis « Photo dans l’article », puis le passage où tu veux l’insérer.':'Choisis « Photo dans l’itinéraire », puis son emplacement.')+' Tu peux aussi choisir une seule photo de couverture ou ne pas afficher une photo.';
+  $('photo-role-help').textContent=!t?'Choisis d’abord le contenu à modifier, puis décide où chaque photo doit apparaître dans la liste ci-dessous.':isPage(t)?'Choisis « Photo de couverture » pour remplacer l’image de présentation. Une seule photo de couverture est possible.':(isBlog(t)?'Choisis « Photo dans l’article », puis le passage et sa disposition. Automatique alterne les photos intégrées au texte et les photos plus larges. Pour un duo, choisis « En duo » sur deux photos du même passage.':'Choisis « Photo dans l’itinéraire », puis son emplacement.')+' Tu peux aussi choisir une seule photo de couverture ou ne pas afficher une photo.';
   $('photo-preview').hidden=!t||target.selectedOptions[0]?.dataset.draft==='true';
   $('photo-preview').href=t==='pages/a-propos-aventure'?'/a-propos/':t.startsWith('pages/carte-')?'/itineraires/':t.startsWith('pages/accueil-')?'/':'/'+t.replace(/^pages\//,'')+'/';
   crop();render();
@@ -181,7 +189,7 @@ $('requests-refresh').addEventListener('click',load);load();
   const ids=isPage(t)?[]:[...gallery].filter(id=>id!==cover);
   if(ids.length>30){feedback.textContent='Tu peux placer jusqu’à 30 photos à l’intérieur d’un contenu. Réduis la sélection.';return}
   saving=true;feedback.textContent='Enregistrement…';sync();
-  const payload={target:t,cover,framing,gallery:ids,positions:Object.fromEntries(ids.filter(id=>Number.isInteger(positions[id])).map(id=>[id,positions[id]]))};
+  const payload={target:t,cover,framing,gallery:ids,positions:Object.fromEntries(ids.filter(id=>Number.isInteger(positions[id])).map(id=>[id,positions[id]])),layouts:isBlog(t)?Object.fromEntries(ids.filter(id=>validLayout(layouts[id])&&layouts[id]!=='auto').map(id=>[id,layouts[id]])): {}};
   try{
    const r=await fetch('/api/admin/photo-links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
    if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||'Enregistrement impossible')}
