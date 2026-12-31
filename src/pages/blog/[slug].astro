@@ -31,7 +31,7 @@ header{border-bottom:1px solid var(--sand)}.nav{min-height:84px;display:flex;jus
 </head>
 <body>
 <SiteHeader current="blog" />
-<main class="magazine-article">
+<main class:list={['magazine-article',{'istanbul-editorial':article.id==='paris-istanbul-sans-avion'}]}>
 <section class:list={['article-hero',{'has-cover':!!article.data.cover}]} id="article-hero">
 <div class="article-head"><a class="back" href="/blog/">← Tous les récits de voyage</a><p class="eyebrow">{article.data.category || 'Carnet de voyage'}</p><h1>{article.data.title}</h1><p class="description">{article.data.description}</p><p class="date">{dateFr}</p></div>
 <figure class="article-cover" id="article-cover" hidden={!article.data.cover}>{article.data.cover&&<img src={article.data.cover} alt={`Illustration du récit : ${article.data.title}`} fetchpriority="high"/>}</figure>
@@ -53,6 +53,7 @@ function coverLayout(img,v){loaded(img,()=>{if(!cover.contains(img))return;const
 const original=cover.querySelector('img');if(original)coverLayout(original,null);
 try{
 const target=location.pathname.replace(/^\//,'').replace(/\/$/,'');
+const istanbul=target==='blog/paris-istanbul-sans-avion';
 const response=await fetch('/api/photo-links?target='+encodeURIComponent(target));
 if(!response.ok)return;
 const d=await response.json();
@@ -72,10 +73,27 @@ const layoutFor=id=>['left','right','full','duo'].includes(d.layouts?.[id])?d.la
 const isHeading=node=>node&&/^H[1-6]$/.test(node.tagName);
 const isText=node=>node?.tagName==='P'&&node.textContent.trim().length>0&&!node.querySelector('img,figure,video,iframe');
 let sideCount=0,autoCount=0;
+// A bespoke editorial rhythm for this travel diary. Stored manual placements always win.
+function istanbulChapter(anchor){
+ const h=anchor.textContent.toLowerCase();
+ if(h.includes('nightjet'))return {side:'left'};
+ if(h.includes('vienne sous'))return {side:'right'};
+ if(h.includes('muntenia'))return {side:'left'};
+ if(h.includes('videle :'))return {side:'right'};
+ if(h.includes('nuit de bus'))return {side:'left'};
+ if(h.includes('premier jour'))return {side:'right'};
+ if(h.includes('mosquée bleue'))return {side:'left',panorama:true};
+ if(h.includes('pont de galata'))return {side:'right'};
+ if(h.includes('rive asiatique'))return {side:'left',panorama:true};
+ if(h.includes('bilan d’istanbul')||h.includes('bilan d\'istanbul'))return {side:'right',panorama:true};
+ if(h.includes('dacia express'))return {side:'left',panorama:true};
+ return {side:sideCount++%2===0?'left':'right'};
+}
 function makeSide(id,side,paragraphs){
  const spread=document.createElement('div');spread.className='editorial-spread photo-'+side;
  const figure=document.createElement('figure');figure.className='editorial-side-photo';
  const img=photo(id);img.loading='lazy';figure.append(img);
+ if(istanbul)loaded(img,()=>{spread.classList.toggle('chapter-portrait',ratio(img)<.9);spread.classList.toggle('chapter-landscape',ratio(img)>1.35)});
  const copy=document.createElement('div');copy.className='editorial-copy';
  paragraphs[0].before(spread);
  spread.append(figure,copy);
@@ -84,18 +102,20 @@ function makeSide(id,side,paragraphs){
 }
 function makeWide(batch){
  const block=document.createElement('div');block.className='magazine-gallery editorial-wide';
- const row=document.createElement('div');row.className='magazine-row'+(batch.length===1?' single-photo':' duo-photo');
+ const row=document.createElement('div');row.className='magazine-row'+(batch.length===1?' single-photo':batch.length===2?' duo-photo':' trio-photo');
  const images=batch.map(id=>{const img=photo(id);img.loading='lazy';row.append(img);return img});
  function layout(){
   const ratios=images.map(ratio);
   row.style.setProperty('--photo-columns',ratios.map(r=>Math.max(.35,Math.min(3,r))+'fr').join(' '));
-  const height=images.length===1?620:450;
+  const height=images.length===1?620:images.length===3?340:450;
   row.style.maxWidth=Math.min(960,height*ratios.reduce((a,b)=>a+b,0)+(images.length-1)*16)+'px';
  }
  layout();images.forEach(img=>loaded(img,layout));block.append(row);return block;
 }
 for(const [i,batch] of [...buckets.entries()].sort((a,b)=>a[0]-b[0])){
  const anchor=anchors[i];
+ const chapter=istanbul?istanbulChapter(anchor):null;
+ let chapterSideCount=0;
  // Never take text from another heading or, for unheaded articles, another paragraph.
  const boundary=headings.length?null:anchors[i+1];
  let cursor=anchor,inserted=false;
@@ -111,7 +131,11 @@ for(const [i,batch] of [...buckets.entries()].sort((a,b)=>a[0]-b[0])){
   }
   return paragraphs;
  }
- function addWide(batch){
+ function addWide(batch,chapterGallery=false){
+  if(chapterGallery&&inserted&&isText(cursor.nextElementSibling)&&within(cursor.nextElementSibling)){
+   // Leave a short piece of narrative between successive photographic compositions.
+   cursor=cursor.nextElementSibling;
+  }
   if(!inserted&&isHeading(anchor)){
    let count=0,next=cursor.nextElementSibling;
    while(within(next)&&!next.classList.contains('magazine-gallery')&&!next.classList.contains('editorial-spread')){
@@ -123,6 +147,24 @@ for(const [i,batch] of [...buckets.entries()].sort((a,b)=>a[0]-b[0])){
  const queue=[...batch];
  while(queue.length){
   const id=queue.shift(),mode=layoutFor(id);
+  if(chapter&&mode==='auto'){
+   const paragraphs=textForSide();
+   // Count the contiguous automatic choices without moving manually arranged photos.
+   let run=1;while(run<=queue.length&&layoutFor(queue[run-1])==='auto')run++;
+   const hasMore=run>1;
+   const side=chapterSideCount%2===0?chapter.side:(chapter.side==='left'?'right':'left');
+   // The scenic chapters gain a lead panorama when there is just one photo.
+   // If the section contains several, give one image its own narrative spread
+   // and collect the remaining images in balanced editorial rows.
+   if(paragraphs.length&&(!chapter.panorama||hasMore)&&chapterSideCount===0){
+    cursor=makeSide(id,side,paragraphs);inserted=true;chapterSideCount++;continue;
+   }
+   if(paragraphs.length&&run===1&&!chapter.panorama){
+    cursor=makeSide(id,side,paragraphs);inserted=true;chapterSideCount++;continue;
+   }
+   const count=run===4?2:Math.min(3,run);
+   addWide([id,...queue.splice(0,count-1)],true);continue;
+  }
   if(mode==='duo'){
    const mate=queue.findIndex(id=>layoutFor(id)==='duo');
    addWide(mate>=0?[id,queue.splice(mate,1)[0]]:[id]);continue;
@@ -198,4 +240,28 @@ for(const [i,batch] of [...buckets.entries()].sort((a,b)=>a[0]-b[0])){
  .magazine-article .story .editorial-copy p{margin-bottom:1.55em}
 }
 @media(max-width:480px){.magazine-article .story .editorial-wide .magazine-row img{max-height:480px}}
+
+/* Istanbul: documentary photo spreads, with the original proportions intact. */
+.istanbul-editorial .story .editorial-spread{gap:clamp(20px,3vw,34px);align-items:center;margin-top:18px;margin-bottom:32px}
+.istanbul-editorial .story .editorial-spread.chapter-portrait{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+.istanbul-editorial .story .editorial-spread.chapter-portrait.photo-right{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.istanbul-editorial .story .editorial-spread.chapter-landscape{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.istanbul-editorial .story .editorial-spread.chapter-landscape.photo-right{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.istanbul-editorial .story .editorial-spread .editorial-side-photo{align-self:center}
+.istanbul-editorial .story .editorial-spread .editorial-side-photo img{box-shadow:0 7px 24px #082e3d14;border-radius:4px}
+.istanbul-editorial .story .editorial-wide .magazine-row{gap:12px}
+.istanbul-editorial .story .editorial-wide .magazine-row img{border-radius:4px;box-shadow:0 6px 20px #082e3d12}
+.istanbul-editorial .story .editorial-wide .trio-photo img{max-height:340px}
+.istanbul-editorial .story .editorial-wide .duo-photo img{max-height:450px}
+@media(max-width:720px){
+ .istanbul-editorial .story .editorial-spread,
+ .istanbul-editorial .story .editorial-spread.photo-right,
+ .istanbul-editorial .story .editorial-spread.chapter-portrait,
+ .istanbul-editorial .story .editorial-spread.chapter-portrait.photo-right,
+ .istanbul-editorial .story .editorial-spread.chapter-landscape,
+ .istanbul-editorial .story .editorial-spread.chapter-landscape.photo-right{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";gap:18px;align-items:start}
+ .istanbul-editorial .story .editorial-spread .editorial-side-photo img{max-height:500px}
+ .istanbul-editorial .story .editorial-wide .magazine-row.trio-photo{grid-template-columns:1fr!important;max-width:100%!important}
+ .istanbul-editorial .story .editorial-wide .magazine-row.trio-photo img{width:auto;max-width:100%;max-height:440px;justify-self:center}
+}
 </style></body></html>
