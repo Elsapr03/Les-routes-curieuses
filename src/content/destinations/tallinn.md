@@ -5,6 +5,8 @@ description: >-
   gourmandes et balades au bord de la Baltique.
 duration: 4
 category: city-trip
+themes: [culture]
+months: ['12']
 transport: Avion et déplacements locaux
 cover: /images/Tallinn/IMG_20261206_081336.jpg
 travelBudget: 373

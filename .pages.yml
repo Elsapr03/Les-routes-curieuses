@@ -45,6 +45,7 @@ content:
     label: Destinations et roadbooks
     type: collection
     path: src/content/destinations
+    filename: '{primary}.md'
     view:
       fields: [title, duration, published, roadbookPrice]
       primary: title
@@ -58,11 +59,50 @@ content:
         type: text
         required: true
       - name: category
-        label: Famille de voyage
+        label: Famille principale du voyage
         type: select
         options:
-          values: [city-trip, france, aventure, bas-carbone]
-        description: Choisir city-trip, france, aventure ou bas-carbone.
+          values:
+            - { value: city-trip, label: "City trip" }
+            - { value: france, label: "Escapade en France" }
+            - { value: aventure, label: "Grande aventure" }
+            - { value: bas-carbone, label: "Bas carbone — sans avion" }
+            - { value: nature, label: "Nature" }
+            - { value: culture, label: "Culture" }
+            - { value: circuit, label: "Circuit itinérant" }
+        description: Choisis la famille principale. Bas carbone est réservé aux itinéraires sans avion.
+      - name: themes
+        label: Autres thèmes du voyage
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: city-trip, label: "City trip" }
+            - { value: france, label: "Escapade en France" }
+            - { value: aventure, label: "Grande aventure" }
+            - { value: bas-carbone, label: "Bas carbone — sans avion" }
+            - { value: nature, label: "Nature" }
+            - { value: culture, label: "Culture" }
+            - { value: circuit, label: "Circuit itinérant" }
+      - name: months
+        label: Mois de départ documentés
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: "1", label: Janvier }
+            - { value: "2", label: Février }
+            - { value: "3", label: Mars }
+            - { value: "4", label: Avril }
+            - { value: "5", label: Mai }
+            - { value: "6", label: Juin }
+            - { value: "7", label: Juillet }
+            - { value: "8", label: Août }
+            - { value: "9", label: Septembre }
+            - { value: "10", label: Octobre }
+            - { value: "11", label: Novembre }
+            - { value: "12", label: Décembre }
+        description: Sélectionne les mois pour lesquels tu as préparé ou documenté ce voyage. Laisse vide si tu ne souhaites pas préciser de période.
       - name: duration
         label: Durée (jours)
         type: number

@@ -5,6 +5,8 @@ description: >-
   dans une capitale verdoyante : cinq jours pour explorer la Slovénie sans avion.
 duration: 5
 category: bas-carbone
+themes: [nature]
+months: ['5']
 transport: Train de jour + train de nuit
 gallery:
   - /images/IMG_20260515_191630.jpg
