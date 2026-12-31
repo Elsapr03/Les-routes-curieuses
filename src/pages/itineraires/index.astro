@@ -1,8 +1,8 @@
 ---
 import SiteHeader from '../../components/SiteHeader.astro';
 import { getCollection } from 'astro:content';
-const labels: Record<string,string> = {'city-trip':'City trips',nature:'Nature',culture:'Culture',aventure:'Grandes aventures',circuit:'Circuits itinérants',france:'Escapades en France','bas-carbone':'Bas carbone'};
-const cards = (await getCollection('destinations', ({data}) => data.published))
+const labels: Record<string,string> = {'city-trip':'City trips',nature:'Nature',culture:'Culture',aventure:'Grandes aventures',circuit:'Circuits itinérants',france:'Escapades en France'};
+const cards = (await getCollection('destinations', ({data}) => data.published && data.category !== 'bas-carbone' && !data.themes?.includes('bas-carbone')))
  .sort((a,b)=>a.data.title.localeCompare(b.data.title,'fr'))
  .map(({id,data})=>({slug:id,name:data.title,days:data.duration,transport:data.transport,cover:data.cover||data.gallery?.[0],budget:data.travelBudget,price:data.roadbookPrice,note:data.description,category:data.category,months:data.months||[],themes:[...new Set<string>([...(data.category?[data.category]:[]),...(data.themes||[])])]}));
 const availableCategories=Object.entries(labels).filter(([key])=>cards.some(c=>c.themes.includes(key)));
@@ -23,7 +23,6 @@ const availableCategories=Object.entries(labels).filter(([key])=>cards.some(c=>c
 <div class="travel-categories" role="group" aria-labelledby="category-label">
 <button type="button" data-category="all" aria-pressed="true">Tous les itinéraires</button>
 {availableCategories.map(([key,label])=><button type="button" data-category={key} aria-pressed="false">{label}</button>)}
-<a href="/bas-carbone/">Au fil des rails →</a>
 </div>
 <form class="filters" id="filters" aria-label="Affiner les itinéraires">
 <label>Budget voyage / personne<select id="budget"><option value="all">Tous les budgets</option><option value="0-300">Moins de 300 €</option><option value="300-500">300 à 500 €</option><option value="500-1000">500 à 1 000 €</option><option value="1000-plus">Plus de 1 000 €</option></select></label>
@@ -31,7 +30,7 @@ const availableCategories=Object.entries(labels).filter(([key])=>cards.some(c=>c
 <label>Mois de départ<select id="month"><option value="all">Tous les mois</option>{['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'].map((month,i)=><option value={String(i+1)}>{month}</option>)}</select></label>
 <label>Mode de transport<select id="transport"><option value="all">Tous les transports</option><option value="avion">Avion</option><option value="train">Train</option><option value="bus">Bus</option><option value="bateau">Bateau</option><option value="velo">Vélo</option></select></label>
 </form>
-<p class="filter-note">Les mois correspondent aux périodes déjà documentées, et non à des disponibilités garanties. Les voyages sans avion sont aussi dans la rubrique <a href="/bas-carbone/">bas carbone</a>.</p>
+<p class="filter-note">Les mois correspondent aux périodes déjà documentées, et non à des disponibilités garanties.</p>
 <div class="filter-footer"><p class="count" id="count" role="status" aria-live="polite">{cards.length} {cards.length===1?'itinéraire à explorer':'itinéraires à explorer'}</p><button class="reset-filters" type="button" id="reset-filters">Réinitialiser les filtres</button></div>
 </section>
 <div class="grid" id="cards">{cards.map(c=><article class="card" data-slug={c.slug} data-category={c.category??""} data-themes={c.themes.join(",")} data-months={c.months.join(",")} data-days={c.days??""} data-budget={c.budget??""} data-transport={c.transport??""} data-photo-key={`itineraires/${c.slug}`}><div class="card-top" style="background:#e5ded0">{c.cover&&<img src={c.cover} alt={c.name} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>}<span style="position:relative" class="tag">Itinéraire disponible</span></div><div class="card-body"><h2>{c.name}</h2><div class="card-themes">{c.themes.map(t=><span class="card-theme">{labels[t]||t}</span>)}</div><p class="meta">{[c.days!==undefined?`${c.days} jour${c.days===1?'':'s'}`:null,c.transport].filter(Boolean).join(" · ")||"Informations à préciser"}</p><p class="note">{c.note}</p><div class="card-bottom"><strong>{c.budget!==undefined?`Budget voyage : ${c.budget.toLocaleString('fr-FR')} € par personne*`:'Budget voyage : à préciser'}</strong><strong>{c.price!==undefined?`Roadbook adapté : ${c.price.toLocaleString('fr-FR')} € par dossier`:'Roadbook adapté : sur devis'}</strong><a href={`/itineraires/${c.slug}/`}>Découvrir l’itinéraire →</a></div></div></article>)}</div>

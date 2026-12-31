@@ -2,7 +2,7 @@
 import TravelCover from '../components/TravelCover.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { getCollection } from 'astro:content';
-const destinations = (await getCollection('destinations', ({ data }) => data.published)).sort((a,b)=>a.data.title.localeCompare(b.data.title,'fr')).slice(0,4);
+const destinations = (await getCollection('destinations', ({ data }) => data.published && data.category !== 'bas-carbone' && !data.themes?.includes('bas-carbone'))).sort((a,b)=>a.data.title.localeCompare(b.data.title,'fr')).slice(0,4);
 const articles = (await getCollection('blog', ({ data }) => data.published)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime()).slice(0,3);
 const steps = [
   { number:'01', title:'Choisis ta route', text:'Un itinéraire existant, ou un roadbook imaginé pour toi.' },
@@ -81,7 +81,7 @@ const steps = [
       <div class="intro-item"><strong>Petit budget</strong><span>Des dépenses estimées pour préparer ton départ.</span></div>
       <div class="intro-item"><strong>Itinéraires adaptés</strong><span>Des itinéraires déjà conçus, à adapter à tes dates.</span></div>
       <div class="intro-item"><strong>Sur mesure</strong><span>Tes envies rencontrent mes idées.</span></div>
-      <div class="intro-item"><strong><a href="/bas-carbone/">Bas carbone, en option →</a></strong><span>Train, bus, bateau et vélo à l'honneur.</span></div>
+      <div class="intro-item"><strong><a href="/bas-carbone/">Voyages bas carbone →</a></strong><span>Train, bus, bateau et vélo à l'honneur.</span></div>
     </div></section>
     <section class="section wrap" id="apercu-roadbook" aria-labelledby="titre-espace"><div class="space-feature">
 <div class="space-copy"><p class="eyebrow">Une nouvelle façon de voyager</p><h2 id="titre-espace">Ton voyage, à portée de main.</h2><p class="space-lead">Plus qu’un carnet de voyage : un espace interactif pensé pour toi, à retrouver sur ton téléphone, ta tablette ou ton ordinateur.</p><ul class="space-benefits"><li>Ton programme détaillé, jour après jour.</li><li>Les horaires, transports et bonnes adresses au même endroit.</li><li>Les étapes sur la carte, le budget et la checklist de départ.</li><li>Une version PDF à conserver hors connexion.</li></ul><a href="/apercu-espace-voyage/" class="button">Explorer l’espace voyage de démonstration →</a><p class="note space-note">Aperçu fictif · Fonctionnalité en préparation · Aucun dossier client réel.</p></div>

@@ -1,7 +1,7 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import { getCollection } from 'astro:content';
-const destinations = (await getCollection('destinations', ({data}) => data.published && typeof data.travelBudget === 'number' && data.travelBudget > 0))
+const destinations = (await getCollection('destinations', ({data}) => data.published && data.category !== 'bas-carbone' && !data.themes?.includes('bas-carbone') && typeof data.travelBudget === 'number' && data.travelBudget > 0))
   .map(({id,data})=>({id,title:data.title,description:data.description,budget:data.travelBudget!,days:data.duration,transport:data.transport,cover:data.cover||data.gallery?.[0],href:'/itineraires/'+id+'/',label:'Budget indicatif'}));
 const articles = (await getCollection('blog', ({data}) => data.published)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
 const istanbul = articles.find(a=>a.id==='paris-istanbul-sans-avion');
