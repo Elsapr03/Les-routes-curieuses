@@ -29,7 +29,8 @@ export async function onRequest({request,env,data}){
  if(request.headers.get('Origin')!==new URL(request.url).origin)return json({error:'Origine interdite'},403);
  let d;try{d=await request.json()}catch{return json({error:'Données invalides'},400)}
  if(typeof d.id!=='string'||!['nouvelle','contactee','devis','acceptee','en-cours','livree','cloturee'].includes(d.statut)||!['non-regle','acompte','regle'].includes(d.paiement)||typeof d.notes!=='string'||d.notes.length>5000||!(d.montant_centimes===null||Number.isSafeInteger(d.montant_centimes)&&d.montant_centimes>=0))return json({error:'Données invalides'},400);
- await env.DB.prepare('UPDATE demandes SET statut=?, paiement=?, montant_centimes=?, notes=? WHERE id=?').bind(d.statut,d.paiement,d.montant_centimes,d.notes,d.id).run();
+ const updated=await env.DB.prepare('UPDATE demandes SET statut=?, paiement=?, montant_centimes=?, notes=? WHERE id=?').bind(d.statut,d.paiement,d.montant_centimes,d.notes,d.id).run();
+ if(!updated.meta.changes)return json({error:'Dossier introuvable'},404);
  return json({ok:true});
  }
  return json({error:'Méthode interdite'},405);

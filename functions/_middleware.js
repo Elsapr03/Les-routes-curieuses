@@ -26,6 +26,7 @@ export async function onRequest(ctx){
  const rewriter=new HTMLRewriter();for(const [selector,value] of [['#legal-address',env.LEGAL_ADDRESS],['#legal-phone',env.LEGAL_PHONE]]){if(typeof value==='string'&&value.trim())rewriter.on(selector,{element(e){e.setInnerContent(value.trim());}});}const rewritten=rewriter.transform(response);const result=new Response(rewritten.body,rewritten);result.headers.set('Cache-Control','no-store');return result;
  }
  if(/^\/(?:gestion-privee|apercu-gestion|api\/admin-demandes|api\/demandes)(?:\/|\.html$|$)/i.test(path))return new Response('Cette ancienne interface a été retirée.',{status:410,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex','Content-Type':'text/plain; charset=utf-8'}});
+ if(/^\/mon-carnet(?:\/|\.html$|$)/i.test(path)){const response=await next();const result=new Response(response.body,response);result.headers.set('Cache-Control','private, no-store');result.headers.set('X-Robots-Tag','noindex, nofollow');result.headers.set('Referrer-Policy','no-referrer');return result;}
  if(!/^\/(administration|api\/admin)(\/|\.html$|$)/i.test(path)){const response=await next();if(previewHost&&response.headers.get('Content-Type')?.includes('text/html')){const result=new Response(response.body,response);result.headers.set('X-Robots-Tag','noindex, nofollow');return result;}return response;}
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
  if(!configured(env)){
