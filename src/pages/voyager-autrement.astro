@@ -48,6 +48,11 @@ const checks = [
 @media(max-width:350px){.guide-form-grid{grid-template-columns:1fr}.guide-result-split{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.guide-bar i,.guide-progress i{transition:none}}
 @media print{body{background:#fff!important;color:#111!important}body[data-guide-print]>*{display:none!important}body[data-guide-print] .guide-page{display:block!important}body[data-guide-print] .guide-page>*{display:none!important}body[data-guide-print="budget"] #budget,body[data-guide-print="checklist"] #checklist{display:block!important;background:#fff!important;padding:0!important;border:0}.guide-wrap{width:100%}.guide-budget-layout,.guide-check-layout{display:block}.guide-panel,.guide-check{background:#fff!important;border:0;padding:0;color:#111!important}.guide-results{position:static;color:#111!important;margin-top:20px}.guide-results p,.guide-results .small,.guide-result-split span{color:#333!important}.guide-page button,.guide-page .guide-actions,.guide-bar,.guide-progress{display:none!important}.guide-form-grid{gap:6px}.guide-field input{padding:3px;min-height:0;border:0}.guide-check label{break-inside:avoid;padding:8px 0}.guide-check label input{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.guide-goal-field{grid-column:1/-1;background:#f3eee5;padding:14px;border:1px solid #e7decf;border-radius:4px}.guide-optional{font-size:.72rem;color:var(--muted);font-weight:400;margin-left:4px}.guide-budget-layout>*{min-width:0}.guide-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-field input[aria-invalid="true"]{border:2px solid #a1322b;background:#fff2ee}.guide-budget-error{font-size:.88rem;color:#8b2f28;padding:10px 12px;border-left:3px solid #a1322b;background:#fff2ee;overflow-wrap:anywhere}.guide-save-status{font-size:.8rem;margin-top:8px}.guide-results .guide-button:disabled{opacity:.55;cursor:not-allowed}.guide-results .result-amount{overflow-wrap:anywhere}.guide-goal-result{margin:0 0 20px;padding:12px;border:1px solid #ffffff3b;border-radius:4px}.guide-goal-track{height:9px;background:#ffffff25;border-radius:9px;overflow:hidden}.guide-goal-track i{height:100%;display:block;background:#9fc7b2;width:0}.guide-goal-result.over .guide-goal-track i{background:#efac94}.guide-goal-result p{margin:8px 0 4px;color:#d0edda;font-weight:700;overflow-wrap:anywhere}.guide-goal-result.over p{color:#ffd4c3}.guide-goal-result small{font-size:.75rem;color:#dae6e7}.guide-legend>div{grid-template-columns:10px minmax(0,1fr) auto}.guide-result-split{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-result-split strong{overflow-wrap:anywhere}
+.guide-print-summary{display:none}
+@media(max-width:350px){.guide-form-grid,.guide-result-split{grid-template-columns:minmax(0,1fr)}}
+@media print{body[data-guide-print="budget"] #budget .guide-budget-layout,body[data-guide-print="budget"] #budget .guide-wrap>p,body[data-guide-print="budget"] #budget .guide-wrap>h2{display:none!important}body[data-guide-print="budget"] #budget-print-summary{display:block!important;max-width:180mm;margin:0 auto;padding:10mm 5mm;color:#111;background:#fff}.guide-print-summary h3{font-size:25pt;margin:7mm 0 4mm}.guide-print-brand{font-size:10pt;letter-spacing:.1em;color:#082e3d;font-weight:700}.guide-print-summary table{width:100%;border-collapse:collapse;font:11pt/1.35 Arial,sans-serif;margin:5mm 0}.guide-print-summary th,.guide-print-summary td{padding:3mm 2mm;text-align:left;border-bottom:1px solid #ddd}.guide-print-summary th:last-child,.guide-print-summary td:last-child{text-align:right;white-space:nowrap}.guide-print-summary tr{break-inside:avoid}.guide-print-summary tr.print-total{font-weight:bold;background:#e9dfd0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.guide-print-note{font-size:9pt;color:#444;margin-top:5mm}.guide-print-summary p{margin-bottom:3mm}.guide-print-summary table{break-inside:auto}}
 </style>
 </head>
 <body>
@@ -64,20 +69,20 @@ const checks = [
   </section>
   <section id="budget" class="guide-section guide-budget-band"><div class="guide-wrap"><p class="guide-eyebrow">Préparer son départ</p><h2>Combien pourrait coûter ton voyage ?</h2><p>Modifie les montants selon les prix que tu trouves, le nombre de voyageurs et ton confort. Le calcul se fait directement sur ton appareil.</p>
     <div class="guide-budget-layout">
-      <form class="guide-panel" id="budget-form"><div class="guide-form-grid">
+      <form class="guide-panel" id="budget-form" novalidate><div class="guide-form-grid"><div class="guide-field guide-goal-field"><label for="g-goal">Mon enveloppe totale (€) <span class="guide-optional">facultatif</span></label><input id="g-goal" name="goal" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" placeholder="Ex. 1 000"/><small>Pour tous les voyageurs et tout le séjour. Compare ton estimation avec ce que tu as prévu.</small></div>
         <div class="guide-field"><label for="g-people">Voyageurs</label><input id="g-people" name="people" type="number" min="1" max="30" step="1" value="1" inputmode="numeric"/></div>
         <div class="guide-field"><label for="g-days">Durée (jours)</label><input id="g-days" name="days" type="number" min="1" max="365" step="1" value="4" inputmode="numeric"/></div>
         <div class="guide-field"><label for="g-nights">Nuits à payer</label><input id="g-nights" name="nights" type="number" min="0" max="365" step="1" value="3" inputmode="numeric"/></div>
-        <div class="guide-field"><label for="g-transport">Transport aller-retour (€)</label><input id="g-transport" name="transport" type="number" min="0" max="50000" step="0.5" value="120" inputmode="decimal"/><small>Par personne, pour l'ensemble du trajet</small></div>
-        <div class="guide-field"><label for="g-hotel">Hébergement par nuit (€)</label><input id="g-hotel" name="hotel" type="number" min="0" max="50000" step="0.5" value="35" inputmode="decimal"/><small>Montant total pour le groupe, chambre(s) comprise(s)</small></div>
-        <div class="guide-field"><label for="g-food">Repas par jour (€)</label><input id="g-food" name="food" type="number" min="0" max="10000" step="0.5" value="25" inputmode="decimal"/><small>Par personne et par jour</small></div>
-        <div class="guide-field"><label for="g-local">Transports sur place (€)</label><input id="g-local" name="local" type="number" min="0" max="50000" step="0.5" value="20" inputmode="decimal"/><small>Par personne pour le séjour</small></div>
-        <div class="guide-field"><label for="g-activities">Activités et visites (€)</label><input id="g-activities" name="activities" type="number" min="0" max="50000" step="0.5" value="30" inputmode="decimal"/><small>Par personne pour le séjour</small></div>
-        <div class="guide-field"><label for="g-extra">Autres frais (€)</label><input id="g-extra" name="extra" type="number" min="0" max="50000" step="0.5" value="15" inputmode="decimal"/><small>Assurance, formalités, bagages… par personne</small></div>
+        <div class="guide-field"><label for="g-transport">Transport aller-retour (€)</label><input id="g-transport" name="transport" type="number" min="0" max="50000" step="0.01" value="120" inputmode="decimal"/><small>Par personne, pour l'ensemble du trajet</small></div>
+        <div class="guide-field"><label for="g-hotel">Hébergement par nuit (€)</label><input id="g-hotel" name="hotel" type="number" min="0" max="50000" step="0.01" value="35" inputmode="decimal"/><small>Montant total pour le groupe, chambre(s) comprise(s)</small></div>
+        <div class="guide-field"><label for="g-food">Repas par jour (€)</label><input id="g-food" name="food" type="number" min="0" max="10000" step="0.01" value="25" inputmode="decimal"/><small>Par personne et par jour</small></div>
+        <div class="guide-field"><label for="g-local">Transports sur place (€)</label><input id="g-local" name="local" type="number" min="0" max="50000" step="0.01" value="20" inputmode="decimal"/><small>Par personne pour le séjour</small></div>
+        <div class="guide-field"><label for="g-activities">Activités et visites (€)</label><input id="g-activities" name="activities" type="number" min="0" max="50000" step="0.01" value="30" inputmode="decimal"/><small>Par personne pour le séjour</small></div>
+        <div class="guide-field"><label for="g-extra">Autres frais (€)</label><input id="g-extra" name="extra" type="number" min="0" max="50000" step="0.01" value="15" inputmode="decimal"/><small>Assurance, formalités, bagages… par personne</small></div>
         <div class="guide-field"><label for="g-margin">Marge imprévus (%)</label><input id="g-margin" name="margin" type="number" min="0" max="100" step="1" value="10" inputmode="numeric"/></div>
-      </div><p class="guide-muted" style="margin-top:18px">Exemple modifiable, à partir de tes propres recherches. Aucun tarif en temps réel.</p><button class="guide-button secondary" type="reset">Réinitialiser l'exemple</button></form>
-      <aside class="guide-panel guide-results" aria-live="polite"><h3>Budget estimé, tout compris</h3><span class="result-amount" id="g-total">429 €</span><div class="guide-result-split"><div><span>Par personne</span><strong id="g-per">429 €</strong></div><div><span>Par personne et par jour</span><strong id="g-daily">107,25 €</strong></div></div><div class="guide-bar" id="g-bar" aria-hidden="true">{['#c9935e','#91b4a4','#f2d9b3','#e5b3a5','#abc6d3','#afc6be','#f5eee4'].map(color=><i style={'background:'+color}></i>)}</div><div class="guide-legend" id="g-breakdown">{[{name:'Transport aller-retour',color:'#c9935e'},{name:'Hébergement',color:'#91b4a4'},{name:'Repas',color:'#f2d9b3'},{name:'Transports locaux',color:'#e5b3a5'},{name:'Activités',color:'#abc6d3'},{name:'Autres frais',color:'#afc6be'},{name:'Imprévus',color:'#f5eee4'}].map(item=><div><i style={'background:'+item.color}></i><span>{item.name}</span><strong data-sum>—</strong></div>)}</div><button class="guide-button" type="button" id="g-export">Télécharger mon budget (CSV)</button><button class="guide-button" type="button" id="g-print">Imprimer / enregistrer en PDF</button><p class="small">Les montants restent sur ton appareil. Aucun compte n'est nécessaire.</p></aside>
-    </div><noscript><p>Active JavaScript pour calculer ton budget. Tu peux toujours utiliser la fiche PDF du guide.</p></noscript>
+      </div><p class="guide-muted" style="margin-top:18px">Exemple modifiable à partir de tes recherches. Saisis 0 si tu n’as pas de dépense pour un poste. Aucun tarif en temps réel.</p><p id="g-error" class="guide-budget-error" role="status" hidden></p><p id="g-save-status" class="guide-muted guide-save-status" role="status"></p><button class="guide-button secondary" type="reset">Réinitialiser l'exemple</button></form>
+      <aside class="guide-panel guide-results"><h3>Budget estimé, selon tes informations</h3><div aria-live="polite" aria-atomic="true"><span class="result-amount" id="g-total">429 €</span><div class="guide-result-split"><div><span>Par personne</span><strong id="g-per">429 €</strong></div><div><span>Par personne et par jour</span><strong id="g-daily">107,25 €</strong></div></div><div id="g-goal-result" class="guide-goal-result" hidden><div class="guide-goal-track" aria-hidden="true"><i id="g-goal-bar"></i></div><p id="g-goal-label"></p><small id="g-goal-note"></small></div></div><div class="guide-bar" id="g-bar" aria-hidden="true">{['#c9935e','#91b4a4','#f2d9b3','#e5b3a5','#abc6d3','#afc6be','#f5eee4'].map(color=><i style={'background:'+color}></i>)}</div><div class="guide-legend" id="g-breakdown">{[{name:'Transport aller-retour',color:'#c9935e'},{name:'Hébergement',color:'#91b4a4'},{name:'Repas',color:'#f2d9b3'},{name:'Transports locaux',color:'#e5b3a5'},{name:'Activités',color:'#abc6d3'},{name:'Autres frais',color:'#afc6be'},{name:'Imprévus',color:'#f5eee4'}].map(item=><div><i style={'background:'+item.color}></i><span>{item.name}</span><strong data-sum>—</strong></div>)}</div><button class="guide-button" type="button" id="g-export" disabled>Télécharger mon budget (CSV)</button><button class="guide-button" type="button" id="g-print" disabled>Imprimer / enregistrer en PDF</button><p class="small">Le calcul ne réserve rien. Vérifie les prix, les frais inclus et les conditions pour tes dates. Le prix d’un éventuel carnet de voyage est à ajouter.</p></aside>
+    </div><div id="budget-print-summary" class="guide-print-summary"><p class="guide-print-brand">LES ROUTES CURIEUSES · VOYAGER AUTREMENT</p><h3>Mon budget de voyage</h3><p id="g-print-meta"></p><table><thead><tr><th>Poste</th><th>Montant estimé</th></tr></thead><tbody id="g-print-rows"></tbody></table><p id="g-print-goal"></p><p class="guide-print-note">Budget prévisionnel à partir de tes propres recherches. Aucun tarif garanti. Les éventuels frais de carnet de voyage sont à ajouter.</p></div><noscript><p>Active JavaScript pour calculer ton budget. Tu peux toujours utiliser la fiche PDF du guide.</p></noscript>
   </div></section>
   <section id="idees" class="guide-section guide-wrap"><p class="guide-eyebrow">Trouver l'inspiration</p><h2>Où partir avec ton budget ?</h2><p>Des idées issues de mes voyages ou de mes itinéraires déjà disponibles. Les prix vécus correspondent à une période précise ; les estimations doivent être vérifiées selon les dates. Le prix d’un roadbook éventuel est distinct.</p>
     <div class="guide-filter"><div class="guide-field"><label for="guide-budget-max">Budget maximum par personne</label><select id="guide-budget-max"><option value="all">Tous les budgets</option><option value="300">300 € maximum</option><option value="500">500 € maximum</option><option value="1000">1 000 € maximum</option><option value="1500">1 500 € maximum</option></select></div><p class="guide-match" id="guide-match" aria-live="polite">{examples.length} inspirations</p></div>
@@ -93,24 +98,91 @@ const checks = [
 <script is:inline>
 (function(){
  const form=document.getElementById('budget-form');
+ const $=id=>document.getElementById(id);
  const euro=v=>Math.round((v+Number.EPSILON)*100)/100;
  const fmt=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2});
- const val=(name,fallback=0)=>{const input=form.elements.namedItem(name),raw=input.value.trim(),n=Number(raw);if(!raw||!Number.isFinite(n))return fallback;return Math.max(Number(input.min),Math.min(Number(input.max),name==='people'||name==='days'||name==='nights'?Math.floor(n):n))};
+ const fields=[['goal','Enveloppe totale'],['people','Voyageurs'],['days','Durée en jours'],['nights','Nuits à payer'],['transport','Transport aller-retour'],['hotel','Hébergement par nuit'],['food','Repas par jour'],['local','Transports sur place'],['activities','Activités'],['extra','Autres frais'],['margin','Marge imprévus']];
  const names=['Transport aller-retour','Hébergement','Repas','Transports locaux','Activités','Autres frais','Imprévus'];
- function total(){
-  const people=val('people',1),days=val('days',1),nights=val('nights');
-  const values=[val('transport')*people,val('hotel')*nights,val('food')*people*days,val('local')*people,val('activities')*people,val('extra')*people].map(euro);
-  const base=values.reduce((a,b)=>a+b,0);values.push(euro(base*val('margin')/100));const sum=euro(values.reduce((a,b)=>a+b,0));return {people,days,nights,values,sum,per:euro(sum/people),daily:euro(sum/(people*days))};
+ const budgetKey='lrc-voyager-autrement-budget-v2';
+ const byName=name=>form.elements.namedItem(name);
+ let canStore=true;
+ function read(mark=true){
+  const values={},errors=[];
+  for(const [name,label] of fields){
+   const el=byName(name),raw=el.value.trim(),n=Number(raw),integer=['people','days','nights','margin'].includes(name);
+   let message='';
+   if(el.validity?.badInput)message='saisis un nombre valide.';
+   else if(!raw&&name!=='goal')message='renseigne ce champ (0 si aucune dépense).';
+   else if(raw&&(!Number.isFinite(n)||n<Number(el.min)||n>Number(el.max)))message='saisis un montant entre '+el.min+' et '+Number(el.max).toLocaleString('fr-FR')+'.';
+   else if(raw&&integer&&!Number.isInteger(n))message='saisis un nombre entier.';
+   else if(raw&&!integer&&Math.abs(n-euro(n))>1e-8)message='utilise au maximum deux décimales.';
+   if(message){errors.push({name,message:label+' : '+message});if(mark)el.setAttribute('aria-invalid','true')}
+   else{values[name]=raw?n:null;if(mark)el.removeAttribute('aria-invalid')}
+  }
+  if(values.days!=null&&values.nights!=null&&values.nights>values.days){errors.push({name:'nights',message:'Le nombre de nuits à payer ne peut pas dépasser le nombre de jours.'});if(mark)byName('nights').setAttribute('aria-invalid','true')}
+  return {values,errors};
  }
- function render(){
-  const r=total();document.getElementById('g-total').textContent=fmt(r.sum);document.getElementById('g-per').textContent=fmt(r.per);document.getElementById('g-daily').textContent=fmt(r.daily);
-  document.querySelectorAll('#g-breakdown [data-sum]').forEach((el,i)=>el.textContent=fmt(r.values[i]));document.querySelectorAll('#g-bar i').forEach((el,i)=>el.style.width=(r.sum?100*r.values[i]/r.sum:0)+'%');
+ function calculate(v){
+  const {people,days,nights}=v;
+  const values=[v.transport*people,v.hotel*nights,v.food*people*days,v.local*people,v.activities*people,v.extra*people].map(euro);
+  const base=euro(values.reduce((a,b)=>a+b,0));values.push(euro(base*v.margin/100));const sum=euro(values.reduce((a,b)=>a+b,0));
+  return {people,days,nights,values,sum,per:euro(sum/people),daily:euro(sum/(people*days)),goal:v.goal,remaining:v.goal===null?null:euro(v.goal-sum)};
  }
- form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',render);form.addEventListener('reset',()=>setTimeout(render,0));render();
- document.getElementById('g-export').addEventListener('click',()=>{const r=total();const dec=v=>v.toFixed(2).replace('.',',');const lines=['Poste;Montant estimé (EUR)',...names.map((name,i)=>name+';'+dec(r.values[i])),'Total groupe;'+dec(r.sum),'Par personne;'+dec(r.per),'Par personne et par jour;'+dec(r.daily),'Voyageurs;'+r.people,'Jours;'+r.days,'Nuits;'+r.nights];const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mon-budget-les-routes-curieuses.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)});
+ function comparison(r){return r.remaining===null?'':r.remaining<0?'Tu dépasses ton enveloppe de '+fmt(-r.remaining):r.remaining===0?'Ton budget correspond exactement à ton enveloppe.':'Il te reste '+fmt(r.remaining)+' dans ton enveloppe.'}
+ function outputRows(r,v){
+  return [...names.map((name,i)=>[name,r.values[i]]),['Total groupe',r.sum],['Par personne',r.per],['Par personne et par jour',r.daily]];
+ }
+ function syncPrint(r,v){
+  $('g-print-meta').textContent=r.people+' voyageur'+(r.people>1?'s':'')+' · '+r.days+' jour'+(r.days>1?'s':'')+' · '+r.nights+' nuit'+(r.nights===1?'':'s')+' à payer · marge '+v.margin+' %';
+  const tbody=$('g-print-rows');tbody.replaceChildren();
+  for(const [name,value] of outputRows(r,v)){const tr=document.createElement('tr');if(name==='Total groupe')tr.className='print-total';for(const val of [name,fmt(value)]){const td=document.createElement('td');td.textContent=val;tr.append(td)}tbody.append(tr)}
+  $('g-print-goal').textContent=r.goal===null?'':('Enveloppe totale : '+fmt(r.goal)+' · '+comparison(r));
+ }
+ function save(v){
+  try{localStorage.setItem(budgetKey,JSON.stringify(v));canStore=true;$('g-save-status').textContent='Estimation enregistrée automatiquement sur cet appareil.'}
+  catch{canStore=false;$('g-save-status').textContent='Enregistrement local indisponible. Télécharge ton budget pour le conserver.'}
+ }
+ function render(persist=false){
+  const {values:v,errors}=read();
+  const valid=!errors.length;
+  $('g-error').hidden=valid;$('g-error').textContent=valid?'':errors[0].message+(errors.length>1?' ('+errors.length+' champs à vérifier.)':'');
+  if(!valid){$('g-save-status').textContent='Complète les champs pour calculer et enregistrer ton estimation.'}
+  $('g-export').disabled=!valid;$('g-print').disabled=!valid;
+  const r=valid?calculate(v):null;
+  for(const [id,value] of [['g-total',r?.sum],['g-per',r?.per],['g-daily',r?.daily]])$(id).textContent=r?fmt(value):'—';
+  document.querySelectorAll('#g-breakdown [data-sum]').forEach((el,i)=>el.textContent=r?fmt(r.values[i]):'—');
+  document.querySelectorAll('#g-bar i').forEach((el,i)=>el.style.width=(r?.sum?100*r.values[i]/r.sum:0)+'%');
+  $('g-goal-result').hidden=!r||r.goal===null;
+  if(r&&r.goal!==null){$('g-goal-result').classList.toggle('over',r.remaining<0);$('g-goal-bar').style.width=(r.goal===0?(r.sum>0?100:0):Math.min(100,100*r.sum/r.goal))+'%';$('g-goal-label').textContent=comparison(r);$('g-goal-note').textContent='Enveloppe totale du groupe : '+fmt(r.goal)}
+  if(r){syncPrint(r,v);if(persist)save(v)}
+  return r?{r,v}:null;
+ }
+ function restore(){
+  try{
+   const stored=localStorage.getItem(budgetKey);if(!stored)return false;
+   const data=JSON.parse(stored);if(!data||typeof data!=='object')return false;
+   const defaults=fields.map(([name])=>[name,byName(name).value]);
+   for(const [name] of fields){if(name==='goal'&&data[name]===null){byName(name).value='';continue}if(typeof data[name]!=='number'||!Number.isFinite(data[name])){defaults.forEach(([n,value])=>byName(n).value=value);return false}byName(name).value=String(data[name])}
+   if(read(false).errors.length){defaults.forEach(([n,value])=>byName(n).value=value);return false}
+   return true;
+  }catch{canStore=false;return false}
+ }
+ const restored=restore();
+ $('g-save-status').textContent=restored?'Ton estimation précédente a été retrouvée sur cet appareil.':canStore?'Les modifications valides sont enregistrées sur cet appareil, sans compte.':'Enregistrement local indisponible. Télécharge ton budget pour le conserver.';
+ form.addEventListener('submit',e=>{e.preventDefault();render(true)});
+ form.addEventListener('input',()=>render(true));
+ form.addEventListener('reset',()=>{setTimeout(()=>{try{localStorage.removeItem(budgetKey);canStore=true}catch{canStore=false}render();$('g-save-status').textContent=canStore?'Exemple réinitialisé ; l’estimation enregistrée a été effacée.':'Exemple réinitialisé. Le stockage local est indisponible.'},0)});
+ render();
+ $('g-export').addEventListener('click',()=>{
+  const data=render();if(!data)return;const {r,v}=data;
+  const dec=n=>n.toFixed(2).replace('.',',');
+  const rows=[...outputRows(r,v).map(([name,value])=>name+';'+dec(value)), 'Voyageurs;'+r.people,'Jours;'+r.days,'Nuits;'+r.nights,'Marge imprévus (%);'+v.margin,'Transport A/R par personne;'+dec(v.transport),'Hébergement par nuit (groupe);'+dec(v.hotel),'Repas par personne par jour;'+dec(v.food),'Transports locaux par personne;'+dec(v.local),'Activités par personne;'+dec(v.activities),'Autres frais par personne;'+dec(v.extra)];
+  if(r.goal!==null)rows.push('Enveloppe totale;'+dec(r.goal),'Écart (enveloppe moins estimation);'+dec(r.remaining));
+  const blob=new Blob(['\ufeff'+['Poste;Montant estimé (EUR)',...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mon-budget-les-routes-curieuses.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ });
  function print(section){document.body.dataset.guidePrint=section;window.print();}
  window.addEventListener('afterprint',()=>delete document.body.dataset.guidePrint);
- document.getElementById('g-print').addEventListener('click',()=>print('budget'));document.getElementById('check-print').addEventListener('click',()=>print('checklist'));
+ $('g-print').addEventListener('click',()=>{if(render())print('budget')});$('check-print').addEventListener('click',()=>print('checklist'));
  const filter=document.getElementById('guide-budget-max'),cards=[...document.querySelectorAll('[data-guide-budget]')];
  function filterCards(){let n=0;cards.forEach(card=>{card.hidden=filter.value!=='all'&&Number(card.dataset.guideBudget)>Number(filter.value);if(!card.hidden)n++});document.getElementById('guide-match').textContent=n+' inspiration'+(n===1?'':'s');document.getElementById('guide-empty').hidden=n!==0}
  filter.addEventListener('change',filterCards);filterCards();
