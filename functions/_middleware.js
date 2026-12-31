@@ -27,7 +27,7 @@ export async function onRequest(ctx){
  }
  if(/^\/(?:gestion-privee|apercu-gestion|api\/admin-demandes|api\/demandes)(?:\/|\.html$|$)/i.test(path))return new Response('Cette ancienne interface a été retirée.',{status:410,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex','Content-Type':'text/plain; charset=utf-8'}});
  if(/^\/mon-carnet(?:\/|\.html$|$)/i.test(path)){const response=await next();const result=new Response(response.body,response);result.headers.set('Cache-Control','private, no-store');result.headers.set('X-Robots-Tag','noindex, nofollow');result.headers.set('Referrer-Policy','no-referrer');return result;}
- if(!/^\/(administration|api\/admin)(\/|\.html$|$)/i.test(path)){const response=await next();if(previewHost&&response.headers.get('Content-Type')?.includes('text/html')){const result=new Response(response.body,response);result.headers.set('X-Robots-Tag','noindex, nofollow');return result;}return response;}
+ if(!/^\/(administration|api\/admin|espace-voyage)(\/|\.html$|$)/i.test(path)){const response=await next();if(previewHost&&response.headers.get('Content-Type')?.includes('text/html')){const result=new Response(response.body,response);result.headers.set('X-Robots-Tag','noindex, nofollow');return result;}return response;}
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
  if(!configured(env)){
  const reason=typeof env.ADMIN_PASSWORD!=='string'?'P01':env.ADMIN_PASSWORD.length<24?'P02':typeof env.ADMIN_SESSION_SECRET!=='string'?'S01':env.ADMIN_SESSION_SECRET.length<32?'S02':'S03';
